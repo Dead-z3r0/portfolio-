@@ -64,13 +64,19 @@ export const ContactSection: React.FC = () => {
     playSound('click');
     setIsSending(true);
 
-    // Simulate reliable dispatch
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Hello Abhishek,\n\nName: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}\n\n— Sent via abhishekpandey.dev`
+    );
+
     setTimeout(() => {
       setIsSending(false);
       setFormSubmitted(true);
       playSound('success');
+      // Directly routes transmission to Abhishek's email
+      window.open(`mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`, '_blank');
       setFormData({ name: '', email: '', message: '' });
-    }, 800);
+    }, 600);
   };
 
   const scrollToTop = () => {
@@ -91,7 +97,7 @@ export const ContactSection: React.FC = () => {
         {/* Left Column: Direct Contact Info & Socials */}
         <div className="lg:col-span-6 space-y-8">
           {/* Email Quick Action Card */}
-          <div className="p-6 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 shadow-sm space-y-3">
             <div className="text-xs font-mono text-slate-500 dark:text-gray-500 uppercase font-semibold">
               Direct Inquiries
             </div>
@@ -116,7 +122,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Phone Quick Action Card */}
-          <div className="p-6 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 shadow-sm space-y-3">
             <div className="text-xs font-mono text-slate-500 dark:text-gray-500 uppercase font-semibold">
               Telephone / WhatsApp
             </div>
@@ -211,7 +217,7 @@ export const ContactSection: React.FC = () => {
 
         {/* Right Column: Working Contact Form */}
         <div className="lg:col-span-6">
-          <div className="p-8 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 shadow-lg dark:shadow-2xl relative">
+          <div className="p-8 rounded-2xl bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 shadow-lg dark:shadow-2xl relative">
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100 dark:border-white/5 font-mono text-xs">
               <span className="text-emerald-700 dark:text-accent-lime font-bold">// TRANSMISSION_FORM</span>
               <span className="text-slate-500 dark:text-gray-500">ENCRYPTED_ENDPOINT</span>
@@ -226,7 +232,7 @@ export const ContactSection: React.FC = () => {
                   Message Dispatched Successfully
                 </h4>
                 <p className="text-sm text-slate-600 dark:text-gray-400 font-light max-w-sm mx-auto">
-                  Thank you for reaching out. Your transmission has been queued and I will respond to your coordinates promptly.
+                  Thank you for reaching out! A direct transmission has opened addressed to ap7458725@gmail.com. I will review and respond promptly.
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}
@@ -287,8 +293,11 @@ export const ContactSection: React.FC = () => {
                   icon={<Send size={15} className={isSending ? 'animate-spin' : ''} />}
                   className="w-full mt-2"
                 >
-                  {isSending ? 'Encrypting & Dispatching...' : 'Dispatch Message'}
+                  {isSending ? 'Opening Transmission...' : 'Dispatch Message'}
                 </Button>
+                <p className="text-[11px] text-slate-500 dark:text-gray-400 text-center font-mono mt-1">
+                  Directly transmits to <span className="text-slate-800 dark:text-gray-300 font-semibold">ap7458725@gmail.com</span>
+                </p>
               </form>
             )}
           </div>

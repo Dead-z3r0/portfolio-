@@ -47,10 +47,10 @@ export const Modal: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative z-10 w-full max-w-4xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col text-slate-900 dark:text-white"
+            className="relative z-10 w-full max-w-4xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col text-slate-900 dark:text-white"
           >
             {/* Modal Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between p-5 md:p-6 bg-white/95 dark:bg-base-surface/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+            <div className="sticky top-0 z-20 flex items-center justify-between p-5 md:p-6 bg-white dark:bg-[#0E1016] backdrop-blur-md border-b border-slate-200 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs text-emerald-700 dark:text-accent-lime font-bold">
                   // CASE_STUDY: {activeProject.id.toUpperCase()}
@@ -104,7 +104,7 @@ export const Modal: React.FC = () => {
 
               {/* Interactive Demo if applicable */}
               {activeProject.hasInteractiveDemo && (
-                <div className="border border-slate-200 dark:border-white/10 rounded-2xl p-4 md:p-6 bg-slate-50 dark:bg-base-raised/60">
+                <div className="border border-slate-200 dark:border-white/10 rounded-2xl p-4 md:p-6 bg-slate-50 dark:bg-[#151821]">
                   <div className="flex items-center gap-2 mb-4 font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">
                     <Cpu size={16} />
                     <span>★ Embedded Architecture Simulator</span>
@@ -173,7 +173,7 @@ export const Modal: React.FC = () => {
             </div>
 
             {/* Modal Footer with Actions */}
-            <div className="sticky bottom-0 z-20 p-5 bg-white/95 dark:bg-base-surface/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="sticky bottom-0 z-20 p-5 bg-white dark:bg-[#0E1016] backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
               <span className="text-xs text-slate-500 dark:text-gray-400 font-mono hidden sm:inline">
                 Press <kbd className="px-1.5 py-0.5 bg-slate-200 dark:bg-white/10 rounded">ESC</kbd> to return
               </span>

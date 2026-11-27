@@ -23,7 +23,7 @@ export const PrinciplesSection: React.FC = () => {
         {PORTFOLIO_DATA.principles.map((p: { title: string; tagline: string; description: string; provenBy: string }, idx: number) => (
           <div
             key={p.title}
-            className="p-8 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm hover:shadow-md dark:shadow-xl group flex flex-col justify-between"
+            className="p-8 rounded-2xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm hover:shadow-md dark:shadow-xl group flex flex-col justify-between"
           >
             <div>
               <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">

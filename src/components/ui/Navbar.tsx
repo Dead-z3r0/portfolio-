@@ -72,8 +72,8 @@ export const Navbar: React.FC = () => {
         <nav
           className={`pointer-events-auto flex items-center justify-between gap-4 px-4 md:px-6 py-2.5 rounded-full border transition-all duration-300 max-w-4xl w-full ${
             isScrolled
-              ? 'bg-white/85 dark:bg-base-surface/80 backdrop-blur-xl border-slate-200 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
-              : 'bg-white/60 dark:bg-base-surface/40 backdrop-blur-md border-slate-200/60 dark:border-white/5'
+              ? 'bg-white/85 dark:bg-[#0E1016]/80 backdrop-blur-xl border-slate-200 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
+              : 'bg-white/60 dark:bg-[#0E1016]/40 backdrop-blur-md border-slate-200/60 dark:border-white/5'
           }`}
         >
           {/* Left: Brand Logo & Title */}
@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="lg:hidden fixed inset-x-4 top-20 z-40 bg-white/95 dark:bg-base-surface/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-2xl flex flex-col gap-4 font-mono text-sm"
+          className="lg:hidden fixed inset-x-4 top-20 z-40 bg-white/95 dark:bg-[#0E1016]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-2xl flex flex-col gap-4 font-mono text-sm"
         >
           {NAV_ITEMS.map((item, idx) => (
             <a

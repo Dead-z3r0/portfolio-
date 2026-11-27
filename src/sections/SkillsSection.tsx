@@ -29,7 +29,7 @@ export const SkillsSection: React.FC = () => {
         {PORTFOLIO_DATA.skills.clusters.map((cluster: { name: string; description: string; nodes: string[]; relatedProjectIds: string[] }) => (
           <div
             key={cluster.name}
-            className="rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 p-6 shadow-sm hover:shadow-md dark:shadow-xl relative overflow-hidden group hover:border-slate-300 dark:hover:border-white/20 transition-all"
+            className="rounded-2xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 p-6 shadow-sm hover:shadow-md dark:shadow-xl relative overflow-hidden group hover:border-slate-300 dark:hover:border-white/20 transition-all"
           >
             {/* Cluster Header */}
             <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100 dark:border-white/5">

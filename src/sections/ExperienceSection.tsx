@@ -66,7 +66,7 @@ const ExperienceCard: React.FC<{
       <div className="absolute -left-[31px] md:-left-[47px] top-6 w-3 h-3 rounded-full bg-emerald-600 dark:bg-accent-lime ring-4 ring-white dark:ring-[#07080B] group-hover:scale-150 transition-all duration-300 shadow-[0_0_12px_rgba(16,185,129,0.5)] dark:shadow-[0_0_12px_rgba(198,255,61,0.5)]" />
 
       {/* Card Content Container */}
-      <div className="rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 p-6 md:p-8 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300 shadow-sm group-hover:shadow-md dark:shadow-none">
+      <div className="rounded-2xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 p-6 md:p-8 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300 shadow-sm group-hover:shadow-md dark:shadow-none">
         {/* Header: Company, Role, Date */}
         <div className="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-white/5">
           <div>

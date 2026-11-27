@@ -30,7 +30,7 @@ export const ArenaSection: React.FC = () => {
               setSelectedPlatform(p.platform);
               playSound('hover');
             }}
-            className="group relative rounded-2xl bg-white dark:bg-base-surface border p-5 transition-all duration-300 hover:-translate-y-1 block shadow-sm hover:shadow-md dark:shadow-none"
+            className="group relative rounded-2xl bg-white dark:bg-[#0E1016] border p-5 transition-all duration-300 hover:-translate-y-1 block shadow-sm hover:shadow-md dark:shadow-none"
             style={{
               borderColor: selectedPlatform === p.platform ? p.color : 'rgba(15, 23, 42, 0.12)',
               boxShadow: selectedPlatform === p.platform ? `0 0 25px ${p.bgGlow}` : 'none',
@@ -70,7 +70,7 @@ export const ArenaSection: React.FC = () => {
       </div>
 
       {/* Distribution Curve: Top 2.8% Marker */}
-      <div className="p-6 md:p-8 rounded-2xl bg-white dark:bg-base-surface/80 border border-slate-200 dark:border-white/10 mb-12 relative overflow-hidden shadow-sm dark:shadow-none">
+      <div className="p-6 md:p-8 rounded-2xl bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 mb-12 relative overflow-hidden shadow-sm dark:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-xs">
           <div className="flex items-center gap-2">
             <BarChart3 size={16} className="text-sky-600 dark:text-sky-400" />
@@ -167,7 +167,7 @@ export const ArenaSection: React.FC = () => {
         </div>
 
         {/* Rating History Graph Simulation / Live Fallback Card */}
-        <div className="lg:col-span-4 p-5 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 font-mono text-xs space-y-4 shadow-sm dark:shadow-none">
+        <div className="lg:col-span-4 p-5 rounded-2xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 font-mono text-xs space-y-4 shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
             <span className="text-slate-700 dark:text-gray-400 font-bold flex items-center gap-1.5">
               <Star size={13} className="text-emerald-600 dark:text-accent-lime" />

@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
           <div className="absolute -inset-2 bg-gradient-to-r from-sky-500/20 via-accent-lime/20 to-purple-500/20 rounded-2xl blur-xl opacity-40 dark:opacity-50 group-hover:opacity-70 transition duration-500 pointer-events-none" />
 
           {/* Futuristic Cyber Frame */}
-          <div className="relative bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 rounded-2xl p-4 overflow-hidden shadow-xl dark:shadow-2xl">
+          <div className="relative bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 rounded-2xl p-4 overflow-hidden shadow-xl dark:shadow-2xl">
             {/* Top HUD bar */}
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-white/10 font-mono text-[11px] text-slate-500 dark:text-gray-400">
               <span className="flex items-center gap-1.5 text-emerald-700 dark:text-accent-lime font-bold">
@@ -172,7 +172,7 @@ export const AboutSection: React.FC = () => {
       </div>
 
       {/* Animated Stat Strip (Count-Up on Scroll) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-white dark:bg-base-surface/80 border border-slate-200 dark:border-white/10 rounded-2xl backdrop-blur-md shadow-lg dark:shadow-xl">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 rounded-2xl backdrop-blur-md shadow-lg dark:shadow-xl">
         {PORTFOLIO_DATA.stats.slice(0, 4).map((st: { value: number; label: string; prefix?: string; suffix?: string; subtext?: string }) => (
           <StatCounterItem key={st.label} stat={st} inView={inView} />
         ))}

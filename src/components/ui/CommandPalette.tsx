@@ -168,10 +168,10 @@ export const CommandPalette: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -10 }}
-          className="relative z-10 w-full max-w-xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden font-mono text-sm"
+          className="relative z-10 w-full max-w-xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden font-mono text-sm"
         >
           {/* Search bar input */}
-          <div className="flex items-center gap-3 p-4 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-base-surface/80">
+          <div className="flex items-center gap-3 p-4 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151821]">
             <Search size={18} className="text-emerald-600 dark:text-accent-lime shrink-0" />
             <input
               type="text"
@@ -219,7 +219,7 @@ export const CommandPalette: React.FC = () => {
           </div>
 
           {/* Palette Footer */}
-          <div className="p-3 bg-slate-50 dark:bg-base-surface/90 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-[11px] text-slate-500 dark:text-gray-400">
+          <div className="p-3 bg-slate-50 dark:bg-[#151821] border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-[11px] text-slate-500 dark:text-gray-400">
             <span>Tip: type "sudo hire abhishek" for secret confetti</span>
             <span>SilverCrow Sys</span>
           </div>

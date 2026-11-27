@@ -55,7 +55,7 @@ export const Button: React.FC<ButtonProps> = ({
     electric:
       'bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold hover:from-blue-500 hover:to-cyan-400 shadow-[0_0_24px_rgba(56,189,248,0.3)] active:scale-[0.98]',
     ghost:
-      'bg-white dark:bg-base-surface/80 hover:bg-slate-100 dark:hover:bg-base-raised text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/20 active:scale-[0.98]',
+      'bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/20 active:scale-[0.98]',
     outline:
       'bg-transparent hover:bg-slate-100 dark:hover:bg-white/[0.04] text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-white/15 hover:border-sky-500/50 dark:hover:border-accent-blue/50 active:scale-[0.98]',
     subtle:

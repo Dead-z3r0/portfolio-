@@ -30,7 +30,7 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       {/* More on GitHub Row */}
-      <div className="mt-16 p-8 rounded-2xl bg-white dark:bg-base-surface/60 border border-slate-200 dark:border-white/10 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div className="mt-16 p-8 rounded-2xl bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
         <div>
           <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white mb-1">
             Explore Open Source Repositories & Tools
@@ -104,7 +104,7 @@ const ProjectCard: React.FC<{
         transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
         transition: 'transform 0.15s ease-out',
       }}
-      className="relative rounded-3xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 p-6 md:p-10 shadow-xl dark:shadow-2xl overflow-hidden group"
+      className="relative rounded-3xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 p-6 md:p-10 shadow-xl dark:shadow-2xl overflow-hidden group"
     >
       {/* Interactive Cursor Spotlight Glow */}
       <div
