@@ -30,12 +30,12 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       {/* More on GitHub Row */}
-      <div className="mt-16 p-8 rounded-2xl bg-base-surface/60 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div className="mt-16 p-8 rounded-2xl bg-white dark:bg-base-surface/60 border border-slate-200 dark:border-white/10 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
         <div>
-          <h3 className="text-xl font-display font-bold text-white mb-1">
+          <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white mb-1">
             Explore Open Source Repositories & Tools
           </h3>
-          <p className="text-sm text-gray-400 font-light">
+          <p className="text-sm text-slate-600 dark:text-gray-400 font-light">
             Additional algorithmic solutions, contest editorial codes, and experimental system architectures.
           </p>
         </div>
@@ -104,20 +104,20 @@ const ProjectCard: React.FC<{
         transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
         transition: 'transform 0.15s ease-out',
       }}
-      className="relative rounded-3xl bg-base-surface border border-white/10 p-6 md:p-10 shadow-2xl overflow-hidden group"
+      className="relative rounded-3xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 p-6 md:p-10 shadow-xl dark:shadow-2xl overflow-hidden group"
     >
       {/* Interactive Cursor Spotlight Glow */}
       <div
         className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
-          background: `radial-gradient(600px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(56, 189, 248, 0.08), transparent 40%)`,
+          background: `radial-gradient(600px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(56, 189, 248, 0.1), transparent 40%)`,
         }}
       />
 
       {/* Top Header: System ID, Category, Quick Links */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/5 relative z-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-white/5 relative z-10">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-accent-lime font-bold">
+          <span className="font-mono text-xs text-emerald-700 dark:text-accent-lime font-bold">
             0{index + 1} // ARCHITECTURE
           </span>
           <Chip size="sm" variant={project.category.includes('AI') ? 'purple' : 'blue'}>
@@ -134,7 +134,7 @@ const ProjectCard: React.FC<{
               e.stopPropagation();
               playSound('click');
             }}
-            className="p-2 text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg border border-white/5 transition-colors"
+            className="p-2 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-lg border border-slate-200 dark:border-white/5 transition-colors"
             title="GitHub Source Code"
           >
             <Github size={16} />
@@ -147,7 +147,7 @@ const ProjectCard: React.FC<{
               e.stopPropagation();
               playSound('click');
             }}
-            className="p-2 text-gray-400 hover:text-accent-lime bg-white/5 hover:bg-white/10 rounded-lg border border-white/5 transition-colors"
+            className="p-2 text-slate-600 dark:text-gray-400 hover:text-emerald-700 dark:hover:text-accent-lime bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-lg border border-slate-200 dark:border-white/5 transition-colors"
             title="Live Production Deployment"
           >
             <ExternalLink size={16} />
@@ -162,15 +162,15 @@ const ProjectCard: React.FC<{
             playSound('click');
             onOpen();
           }}
-          className="text-2xl md:text-4xl font-display font-bold text-white mb-2 cursor-pointer group-hover:text-accent-lime transition-colors inline-flex items-center gap-2"
+          className="text-2xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-2 cursor-pointer group-hover:text-emerald-700 dark:group-hover:text-accent-lime transition-colors inline-flex items-center gap-2"
         >
           <span>{project.title}</span>
           <ArrowUpRight size={22} className="opacity-0 group-hover:opacity-100 transition-opacity" />
         </h3>
-        <p className="text-sky-300/80 font-mono text-xs md:text-sm mb-4">
+        <p className="text-sky-700 dark:text-sky-300/80 font-mono text-xs md:text-sm mb-4 font-medium">
           {project.subtitle}
         </p>
-        <p className="text-gray-300 text-sm md:text-base font-light leading-relaxed max-w-4xl mb-6">
+        <p className="text-slate-600 dark:text-gray-300 text-sm md:text-base font-light leading-relaxed max-w-4xl mb-6">
           {project.description}
         </p>
 
@@ -185,15 +185,15 @@ const ProjectCard: React.FC<{
 
         {/* Embedded Interactive Demo / Simulator Section */}
         {project.hasInteractiveDemo && (
-          <div className="my-6 p-4 md:p-6 rounded-2xl bg-black/40 border border-white/10">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10 font-mono text-xs">
-              <span className="flex items-center gap-2 text-accent-lime font-bold">
+          <div className="my-6 p-4 md:p-6 rounded-2xl bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/10 font-mono text-xs">
+              <span className="flex items-center gap-2 text-emerald-700 dark:text-accent-lime font-bold">
                 {project.demoType === 'ncd-cas' ? <Cpu size={15} /> : <ShieldCheck size={15} />}
                 <span>
                   LIVE INTERACTIVE PROOF: {project.demoType === 'ncd-cas' ? 'RACE CONDITION SIMULATOR' : 'ZERO-TRUST REDACTOR'}
                 </span>
               </span>
-              <span className="text-gray-500 hidden sm:inline">ENGINE_STATE: READY</span>
+              <span className="text-slate-500 dark:text-gray-500 hidden sm:inline">ENGINE_STATE: READY</span>
             </div>
 
             {project.demoType === 'ncd-cas' && <RaceConditionSimulator />}
@@ -202,11 +202,11 @@ const ProjectCard: React.FC<{
         )}
 
         {/* Metrics Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 border-t border-white/5 font-mono text-center md:text-left">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 border-t border-slate-100 dark:border-white/5 font-mono text-center md:text-left">
           {project.metrics.map((m: { label: string; value: string }) => (
-            <div key={m.label} className="p-3 bg-white/[0.02] rounded-xl border border-white/5">
-              <div className="text-accent-lime text-base md:text-lg font-bold">{m.value}</div>
-              <div className="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5">
+            <div key={m.label} className="p-3 bg-slate-50 dark:bg-white/[0.02] rounded-xl border border-slate-200 dark:border-white/5">
+              <div className="text-emerald-700 dark:text-accent-lime text-base md:text-lg font-bold">{m.value}</div>
+              <div className="text-[10px] text-slate-500 dark:text-gray-400 uppercase tracking-wider mt-0.5">
                 {m.label}
               </div>
             </div>
@@ -215,13 +215,13 @@ const ProjectCard: React.FC<{
       </div>
 
       {/* Bottom CTA to trigger full case study */}
-      <div className="pt-4 flex items-center justify-between relative z-10">
+      <div className="pt-4 flex items-center justify-between relative z-10 border-t border-slate-100 dark:border-white/5">
         <button
           onClick={() => {
             playSound('click');
             onOpen();
           }}
-          className="text-xs font-mono text-gray-300 hover:text-accent-lime flex items-center gap-2 transition-colors cursor-pointer"
+          className="text-xs font-mono text-slate-700 dark:text-gray-300 hover:text-emerald-700 dark:hover:text-accent-lime flex items-center gap-2 transition-colors cursor-pointer font-medium"
         >
           <span>READ FULL TECHNICAL SPECIFICATION</span>
           <ArrowUpRight size={14} />
@@ -231,7 +231,7 @@ const ProjectCard: React.FC<{
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5 transition-colors"
+          className="text-xs font-mono text-sky-700 dark:text-sky-400 hover:text-sky-900 dark:hover:text-sky-300 flex items-center gap-1.5 transition-colors font-medium"
         >
           <span>LAUNCH DEMO</span>
           <ExternalLink size={13} />

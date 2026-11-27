@@ -43,24 +43,24 @@ export const HeroSection: React.FC = () => {
       vy: number;
       radius: number;
       alpha: number;
-      color: string;
-      targetX: number;
-      targetY: number;
+      colorDark: string;
+      colorLight: string;
     }> = [];
 
-    const colors = ['#38BDF8', '#818CF8', '#C6FF3D', '#E0E7FF'];
+    const colorsDark = ['#38BDF8', '#818CF8', '#C6FF3D', '#E0E7FF'];
+    const colorsLight = ['#0284C7', '#6366F1', '#059669', '#334155'];
 
     for (let i = 0; i < particleCount; i++) {
+      const idx = Math.floor(Math.random() * colorsDark.length);
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.8,
         vy: (Math.random() - 0.5) * 0.8,
         radius: Math.random() * 2 + 1,
-        alpha: Math.random() * 0.5 + 0.2,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        targetX: Math.random() * width,
-        targetY: Math.random() * height,
+        alpha: Math.random() * 0.5 + 0.25,
+        colorDark: colorsDark[idx],
+        colorLight: colorsLight[idx],
       });
     }
 
@@ -77,9 +77,10 @@ export const HeroSection: React.FC = () => {
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
+      const isLight = document.documentElement.classList.contains('light');
 
       // Render subtle background grid
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.04)' : 'rgba(255, 255, 255, 0.015)';
       ctx.lineWidth = 1;
       const gridSize = 48;
       for (let x = 0; x < width; x += gridSize) {
@@ -113,17 +114,18 @@ export const HeroSection: React.FC = () => {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < 180 && dist > 10) {
-          // Accelerate packet toward cursor like an incoming network packet
           const force = (180 - dist) / 180;
           p.x += (dx / dist) * force * 1.5;
           p.y += (dy / dist) * force * 1.5;
         }
 
+        const activeColor = isLight ? p.colorLight : p.colorDark;
+
         // Draw particle dot
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = activeColor;
+        ctx.globalAlpha = isLight ? p.alpha * 0.7 : p.alpha;
         ctx.fill();
 
         // Draw packet mesh lines between near neighbors
@@ -134,8 +136,8 @@ export const HeroSection: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = p.color;
-            ctx.globalAlpha = (1 - dist2 / 110) * 0.15;
+            ctx.strokeStyle = activeColor;
+            ctx.globalAlpha = (1 - dist2 / 110) * (isLight ? 0.12 : 0.15);
             ctx.stroke();
           }
         }
@@ -174,38 +176,38 @@ export const HeroSection: React.FC = () => {
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-5xl mx-auto w-full">
         {/* Live Status Chip */}
-        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 mb-8 backdrop-blur-sm shadow-sm">
+        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.03] border border-slate-300 dark:border-white/10 mb-8 backdrop-blur-sm shadow-sm">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-lime opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-lime" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-accent-lime opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 dark:bg-accent-lime" />
           </span>
-          <span className="font-mono text-xs text-gray-300">
-            Currently: <span className="text-white font-semibold">{PORTFOLIO_DATA.personal.status}</span>
+          <span className="font-mono text-xs text-slate-700 dark:text-gray-300">
+            Currently: <span className="text-slate-900 dark:text-white font-semibold">{PORTFOLIO_DATA.personal.status}</span>
           </span>
         </div>
 
         {/* Eyebrow Label */}
-        <div className="font-mono text-xs tracking-widest text-accent-lime uppercase mb-4 flex items-center gap-2">
+        <div className="font-mono text-xs tracking-widest text-emerald-700 dark:text-accent-lime uppercase mb-4 flex items-center gap-2 font-semibold">
           <Terminal size={14} />
           <span>{PORTFOLIO_DATA.personal.roleEyebrow}</span>
         </div>
 
         {/* Giant Editorial Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight text-white leading-[1.05] mb-6">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05] mb-6">
           I build <span className="gradient-silver-blue">fast systems</span> and think in{' '}
-          <span className="text-white hover:text-accent-lime transition-colors">algorithms.</span>
+          <span className="text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-accent-lime transition-colors">algorithms.</span>
         </h1>
 
         {/* Subline */}
-        <p className="text-lg md:text-xl text-gray-300 max-w-3xl font-light leading-relaxed mb-8">
+        <p className="text-lg md:text-xl text-slate-600 dark:text-gray-300 max-w-3xl font-light leading-relaxed mb-8">
           {PORTFOLIO_DATA.personal.subline}
         </p>
 
         {/* Rotating Typewriter Line */}
-        <div className="flex items-center gap-2 font-mono text-xs md:text-sm text-gray-400 mb-10 h-6">
-          <Activity size={15} className="text-sky-400 shrink-0" />
-          <span className="text-gray-500">//</span>
-          <span className="text-gray-200 transition-all duration-300">
+        <div className="flex items-center gap-2 font-mono text-xs md:text-sm text-slate-500 dark:text-gray-400 mb-10 h-6">
+          <Activity size={15} className="text-sky-600 dark:text-sky-400 shrink-0" />
+          <span className="text-slate-400 dark:text-gray-500">//</span>
+          <span className="text-slate-800 dark:text-gray-200 font-medium transition-all duration-300">
             {PORTFOLIO_DATA.personal.typewriterLines[typewriterIndex]}
           </span>
         </div>
@@ -234,17 +236,17 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Scroll Down Cue */}
-      <div className="relative z-10 max-w-5xl mx-auto w-full mt-16 pt-6 flex items-center justify-between border-t border-white/5 text-gray-500 font-mono text-xs">
+      <div className="relative z-10 max-w-5xl mx-auto w-full mt-16 pt-6 flex items-center justify-between border-t border-slate-200 dark:border-white/5 text-slate-500 dark:text-gray-500 font-mono text-xs">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent-lime" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-accent-lime" />
           <span>LATENCY: 0.12ms</span>
-          <span className="hidden sm:inline text-gray-600">|</span>
+          <span className="hidden sm:inline text-slate-300 dark:text-gray-600">|</span>
           <span className="hidden sm:inline">IIIT VADODARA '28</span>
         </div>
 
         <button
           onClick={scrollToWork}
-          className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-slate-600 dark:text-gray-400 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
         >
           <span>SCROLL TO EXPLORE</span>
           <ArrowDown size={14} className="animate-bounce" />

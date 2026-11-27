@@ -24,7 +24,7 @@ export const ExperienceSection: React.FC = () => {
 
       {/* Filter Chips Row */}
       <div className="flex flex-wrap items-center gap-2.5 mb-12">
-        <span className="font-mono text-xs text-gray-500 flex items-center gap-1 mr-2">
+        <span className="font-mono text-xs text-slate-500 dark:text-gray-500 flex items-center gap-1 mr-2 font-bold">
           <Filter size={13} />
           FILTER:
         </span>
@@ -37,8 +37,8 @@ export const ExperienceSection: React.FC = () => {
             }}
             className={`px-4 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer ${
               filter === cat
-                ? 'bg-accent-lime text-black font-semibold shadow-md shadow-accent-lime/20'
-                : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
+                ? 'bg-emerald-600 dark:bg-accent-lime text-white dark:text-black font-bold shadow-md'
+                : 'bg-white dark:bg-white/5 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
             }`}
           >
             {cat}
@@ -47,7 +47,7 @@ export const ExperienceSection: React.FC = () => {
       </div>
 
       {/* Vertical Scroll-Driven Timeline */}
-      <div className="relative pl-6 md:pl-10 border-l border-white/10 space-y-12">
+      <div className="relative pl-6 md:pl-10 border-l border-slate-200 dark:border-white/10 space-y-12">
         {filteredExperience.map((item: ExperienceItem) => (
           <ExperienceCard key={item.id} item={item} />
         ))}
@@ -63,15 +63,15 @@ const ExperienceCard: React.FC<{
   return (
     <div className="relative group">
       {/* Glowing Node Dot on Timeline */}
-      <div className="absolute -left-[31px] md:-left-[47px] top-6 w-3 h-3 rounded-full bg-accent-lime ring-4 ring-[#07080B] group-hover:scale-150 transition-all duration-300 shadow-[0_0_12px_rgba(198,255,61,0.5)]" />
+      <div className="absolute -left-[31px] md:-left-[47px] top-6 w-3 h-3 rounded-full bg-emerald-600 dark:bg-accent-lime ring-4 ring-white dark:ring-[#07080B] group-hover:scale-150 transition-all duration-300 shadow-[0_0_12px_rgba(16,185,129,0.5)] dark:shadow-[0_0_12px_rgba(198,255,61,0.5)]" />
 
       {/* Card Content Container */}
-      <div className="rounded-2xl bg-base-surface border border-white/10 p-6 md:p-8 hover:border-white/20 transition-all duration-300 group-hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+      <div className="rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 p-6 md:p-8 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300 shadow-sm group-hover:shadow-md dark:shadow-none">
         {/* Header: Company, Role, Date */}
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-white/5">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-white/5">
           <div>
             <div className="flex items-center gap-2.5">
-              <h3 className="text-xl md:text-2xl font-display font-bold text-white group-hover:text-sky-300 transition-colors">
+              <h3 className="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
                 {item.company}
               </h3>
               <Chip
@@ -87,12 +87,12 @@ const ExperienceCard: React.FC<{
                 {item.category}
               </Chip>
             </div>
-            <div className="text-sm font-mono text-accent-lime mt-1 font-semibold">
+            <div className="text-sm font-mono text-emerald-700 dark:text-accent-lime mt-1 font-semibold">
               {item.role}
             </div>
           </div>
 
-          <div className="font-mono text-xs text-gray-400 flex items-center gap-1.5 bg-white/[0.03] px-3 py-1.5 rounded-lg border border-white/5">
+          <div className="font-mono text-xs text-slate-600 dark:text-gray-400 flex items-center gap-1.5 bg-slate-50 dark:bg-white/[0.03] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/5">
             <Calendar size={13} />
             <span>{item.period}</span>
           </div>
@@ -101,19 +101,19 @@ const ExperienceCard: React.FC<{
         {/* Bullets List */}
         <div className="space-y-2.5 mb-6">
           {item.bullets.map((bullet: string, bIdx: number) => (
-            <div key={bIdx} className="flex items-start gap-2.5 text-sm text-gray-300 font-light leading-relaxed">
-              <span className="text-accent-lime font-mono text-xs mt-1 shrink-0">▸</span>
+            <div key={bIdx} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-gray-300 font-light leading-relaxed">
+              <span className="text-emerald-600 dark:text-accent-lime font-mono text-xs mt-1 shrink-0 font-bold">▸</span>
               <span>{bullet}</span>
             </div>
           ))}
         </div>
 
         {/* Skills Used in Role */}
-        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
+        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-white/5">
           {item.skills.map((skill: string) => (
             <span
               key={skill}
-              className="px-2.5 py-0.5 rounded bg-white/[0.02] border border-white/5 text-[11px] font-mono text-gray-400"
+              className="px-2.5 py-0.5 rounded bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 text-[11px] font-mono text-slate-600 dark:text-gray-400"
             >
               #{skill}
             </span>

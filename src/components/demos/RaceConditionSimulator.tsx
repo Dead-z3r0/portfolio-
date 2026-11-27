@@ -71,8 +71,6 @@ export const RaceConditionSimulator: React.FC = () => {
         const batchProgress = next / totalSimulated;
 
         if (engineMode === 'naive') {
-          // Naive race conditions: multiple workers read same stock and both write down
-          // leads to inventory going negative
           currentStock = Math.round(initialStock - batchProgress * (initialStock + 38));
           if (currentStock < 0) {
             overCount = Math.abs(currentStock);
@@ -80,12 +78,10 @@ export const RaceConditionSimulator: React.FC = () => {
           }
           setInventory(currentStock);
         } else {
-          // CAS Engine: strictly bounded atomic decrements
           currentStock = Math.max(0, Math.round(initialStock - batchProgress * initialStock));
           setInventory(currentStock);
         }
 
-        // Add mock order stream
         if (newOrders.length < 5) {
           const isFilled = engineMode === 'cas' ? currentStock > 0 : true;
           newOrders.unshift({
@@ -103,7 +99,6 @@ export const RaceConditionSimulator: React.FC = () => {
           setRunning(false);
           playSound(engineMode === 'cas' ? 'success' : 'switch');
 
-          // Append to cryptographic ledger in CAS mode
           if (engineMode === 'cas') {
             const nextIdx = ledger.length + 1;
             const pseudoHash = Array.from({ length: 64 }, () =>
@@ -132,10 +127,10 @@ export const RaceConditionSimulator: React.FC = () => {
   return (
     <div className="space-y-6 font-mono text-xs">
       {/* Engine Switcher Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-black/40 border border-white/10 rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl">
         <div className="flex items-center gap-2">
-          <span className="text-gray-400 uppercase text-[11px]">Engine Protocol:</span>
-          <div className="inline-flex rounded-lg bg-white/5 p-1 border border-white/10">
+          <span className="text-slate-600 dark:text-gray-400 uppercase text-[11px] font-semibold">Engine Protocol:</span>
+          <div className="inline-flex rounded-lg bg-white dark:bg-white/5 p-1 border border-slate-200 dark:border-white/10 shadow-sm">
             <button
               onClick={() => {
                 setEngineMode('naive');
@@ -143,8 +138,8 @@ export const RaceConditionSimulator: React.FC = () => {
               }}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                 engineMode === 'naive'
-                  ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
-                  : 'text-gray-400 hover:text-white'
+                  ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/40 shadow-sm'
+                  : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Naive (No Locks)
@@ -156,8 +151,8 @@ export const RaceConditionSimulator: React.FC = () => {
               }}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                 engineMode === 'cas'
-                  ? 'bg-accent-lime/20 text-accent-lime border border-accent-lime/40 shadow-sm'
-                  : 'text-gray-400 hover:text-white'
+                  ? 'bg-emerald-500/20 text-emerald-800 dark:text-accent-lime border border-emerald-500/40 dark:border-accent-lime/40 shadow-sm'
+                  : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               CAS Engine (Atomic WAL)
@@ -179,7 +174,7 @@ export const RaceConditionSimulator: React.FC = () => {
           <button
             onClick={reset}
             aria-label="Reset simulation"
-            className="p-2 text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg border border-white/10 transition-colors"
+            className="p-2 text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-lg border border-slate-200 dark:border-white/10 transition-colors"
           >
             <RotateCcw size={14} />
           </button>
@@ -192,26 +187,26 @@ export const RaceConditionSimulator: React.FC = () => {
         <div
           className={`p-4 rounded-xl border transition-all ${
             inventory < 0
-              ? 'bg-rose-950/40 border-rose-500/60 shadow-[0_0_20px_rgba(244,63,94,0.2)]'
-              : 'bg-black/30 border-white/10'
+              ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 dark:border-rose-500/60 shadow-[0_0_20px_rgba(244,63,94,0.15)]'
+              : 'bg-white dark:bg-black/30 border-slate-200 dark:border-white/10'
           }`}
         >
-          <div className="text-gray-400 text-[11px] uppercase tracking-wider mb-1 flex items-center justify-between">
+          <div className="text-slate-500 dark:text-gray-400 text-[11px] uppercase tracking-wider mb-1 flex items-center justify-between font-semibold">
             <span>Bond Inventory</span>
-            <span className="text-[10px] text-gray-400">Total: 100</span>
+            <span className="text-[10px] text-slate-400 dark:text-gray-400">Total: 100</span>
           </div>
           <div
             className={`text-3xl font-bold ${
               inventory < 0
-                ? 'text-rose-400 animate-pulse'
+                ? 'text-rose-600 dark:text-rose-400 animate-pulse'
                 : inventory === 0
-                ? 'text-accent-lime'
-                : 'text-white'
+                ? 'text-emerald-700 dark:text-accent-lime'
+                : 'text-slate-900 dark:text-white'
             }`}
           >
             {inventory}
           </div>
-          <div className="mt-2 text-[10px] text-gray-400">
+          <div className="mt-2 text-[10px] text-slate-500 dark:text-gray-400">
             {inventory < 0
               ? `CRITICAL OVERALLOCATION: ${Math.abs(inventory)} duplicate bonds issued!`
               : inventory === 0
@@ -221,43 +216,43 @@ export const RaceConditionSimulator: React.FC = () => {
         </div>
 
         {/* Total Processed Requests */}
-        <div className="p-4 rounded-xl bg-black/30 border border-white/10">
-          <div className="text-gray-400 text-[11px] uppercase tracking-wider mb-1 flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10">
+          <div className="text-slate-500 dark:text-gray-400 text-[11px] uppercase tracking-wider mb-1 flex items-center justify-between font-semibold">
             <span>Requests Processed</span>
-            <span className="text-sky-400 text-[10px]">25ms Window</span>
+            <span className="text-sky-700 dark:text-sky-400 text-[10px]">25ms Window</span>
           </div>
-          <div className="text-3xl font-bold text-sky-400">
+          <div className="text-3xl font-bold text-sky-700 dark:text-sky-400">
             {processedRequests.toLocaleString()}
           </div>
-          <div className="mt-2 text-[10px] text-gray-400">
+          <div className="mt-2 text-[10px] text-slate-500 dark:text-gray-400">
             {running ? 'Throughput: ~165,000 req/sec' : '10,000 simulated parallel investor threads'}
           </div>
         </div>
 
         {/* State Invariant Audit */}
-        <div className="p-4 rounded-xl bg-black/30 border border-white/10">
-          <div className="text-gray-400 text-[11px] uppercase tracking-wider mb-1">
+        <div className="p-4 rounded-xl bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10">
+          <div className="text-slate-500 dark:text-gray-400 text-[11px] uppercase tracking-wider mb-1 font-semibold">
             State Consistency Invariant
           </div>
           <div className="flex items-center gap-2 mt-1">
             {overAllocatedCount > 0 ? (
               <>
-                <AlertTriangle size={24} className="text-rose-400 shrink-0" />
-                <span className="text-sm font-bold text-rose-300">VIOLATED (-{overAllocatedCount})</span>
+                <AlertTriangle size={24} className="text-rose-500 dark:text-rose-400 shrink-0" />
+                <span className="text-sm font-bold text-rose-600 dark:text-rose-300">VIOLATED (-{overAllocatedCount})</span>
               </>
             ) : processedRequests > 0 ? (
               <>
-                <ShieldCheck size={24} className="text-accent-lime shrink-0" />
-                <span className="text-sm font-bold text-accent-lime">100% ATOMIC</span>
+                <ShieldCheck size={24} className="text-emerald-600 dark:text-accent-lime shrink-0" />
+                <span className="text-sm font-bold text-emerald-700 dark:text-accent-lime">100% ATOMIC</span>
               </>
             ) : (
               <>
-                <Zap size={24} className="text-gray-400 shrink-0" />
-                <span className="text-sm text-gray-400">READY TO FIRE</span>
+                <Zap size={24} className="text-slate-400 dark:text-gray-400 shrink-0" />
+                <span className="text-sm text-slate-600 dark:text-gray-400">READY TO FIRE</span>
               </>
             )}
           </div>
-          <div className="mt-2 text-[10px] text-gray-400">
+          <div className="mt-2 text-[10px] text-slate-500 dark:text-gray-400">
             {engineMode === 'cas'
               ? 'Compare-And-Swap lock-free atomic consistency'
               : 'Dirty reads allowed; concurrent race condition'}
@@ -268,39 +263,39 @@ export const RaceConditionSimulator: React.FC = () => {
       {/* Mini Order Book & Ledger Split */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Animated Order Book */}
-        <div className="p-4 bg-black/40 border border-white/10 rounded-xl space-y-3">
-          <div className="flex items-center justify-between text-gray-400 text-[11px] uppercase pb-2 border-b border-white/10">
+        <div className="p-4 bg-white dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl space-y-3">
+          <div className="flex items-center justify-between text-slate-500 dark:text-gray-400 text-[11px] uppercase pb-2 border-b border-slate-100 dark:border-white/10 font-semibold">
             <span>WebSocket Live Order Feed</span>
             <span>Latency</span>
           </div>
           <div className="space-y-1.5 min-h-[120px]">
             {orders.length === 0 ? (
-              <div className="text-gray-500 text-center py-8">
+              <div className="text-slate-400 dark:text-gray-500 text-center py-8">
                 Press "Fire 10,000 Requests" to stream transactions
               </div>
             ) : (
               orders.map((ord) => (
                 <div
                   key={ord.id}
-                  className="flex items-center justify-between text-[11px] p-1.5 bg-white/[0.02] rounded border border-white/5"
+                  className="flex items-center justify-between text-[11px] p-1.5 bg-slate-50 dark:bg-white/[0.02] rounded border border-slate-200 dark:border-white/5"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-white font-semibold">{ord.id}</span>
-                    <span className="text-gray-400">{ord.user}</span>
+                    <span className="text-slate-900 dark:text-white font-semibold">{ord.id}</span>
+                    <span className="text-slate-500 dark:text-gray-400">{ord.user}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
                         ord.status === 'ACCEPTED'
-                          ? 'bg-emerald-500/20 text-emerald-300'
+                          ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                           : ord.status === 'OVERALLOCATED'
-                          ? 'bg-rose-500/20 text-rose-300'
-                          : 'bg-gray-500/20 text-gray-400'
+                          ? 'bg-rose-500/20 text-rose-800 dark:text-rose-300'
+                          : 'bg-slate-200 dark:bg-gray-500/20 text-slate-600 dark:text-gray-400'
                       }`}
                     >
                       {ord.status}
                     </span>
-                    <span className="text-gray-400">{ord.time}</span>
+                    <span className="text-slate-500 dark:text-gray-400">{ord.time}</span>
                   </div>
                 </div>
               ))
@@ -309,29 +304,29 @@ export const RaceConditionSimulator: React.FC = () => {
         </div>
 
         {/* SHA-256 Ledger Hash Chain */}
-        <div className="p-4 bg-black/40 border border-white/10 rounded-xl space-y-3">
-          <div className="flex items-center justify-between text-gray-400 text-[11px] uppercase pb-2 border-b border-white/10">
+        <div className="p-4 bg-white dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl space-y-3">
+          <div className="flex items-center justify-between text-slate-500 dark:text-gray-400 text-[11px] uppercase pb-2 border-b border-slate-100 dark:border-white/10 font-semibold">
             <span className="flex items-center gap-1.5">
-              <Layers size={13} className="text-accent-lime" />
+              <Layers size={13} className="text-emerald-600 dark:text-accent-lime" />
               Cryptographic Audit Chain (SHA-256)
             </span>
-            <span className="text-accent-lime">VERIFIED</span>
+            <span className="text-emerald-700 dark:text-accent-lime font-bold">VERIFIED</span>
           </div>
           <div className="space-y-2 min-h-[120px] overflow-hidden">
             {ledger.slice(-2).map((blk) => (
               <div
                 key={blk.index}
-                className="p-2 bg-white/[0.02] border border-white/5 rounded text-[10px] space-y-1"
+                className="p-2 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded text-[10px] space-y-1"
               >
-                <div className="flex items-center justify-between text-gray-400">
-                  <span className="text-accent-lime font-bold">BLOCK #{blk.index}</span>
+                <div className="flex items-center justify-between text-slate-500 dark:text-gray-400">
+                  <span className="text-emerald-700 dark:text-accent-lime font-bold">BLOCK #{blk.index}</span>
                   <span>Tx: {blk.txCount} commits</span>
                 </div>
-                <div className="text-gray-300 truncate">
-                  <span className="text-gray-500">Hash: </span>
+                <div className="text-slate-700 dark:text-gray-300 truncate">
+                  <span className="text-slate-400 dark:text-gray-500">Hash: </span>
                   {blk.hash}
                 </div>
-                <div className="text-gray-500 truncate">
+                <div className="text-slate-500 dark:text-gray-500 truncate">
                   <span>Prev: </span>
                   {blk.prevHash}
                 </div>

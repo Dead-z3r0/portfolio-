@@ -42,19 +42,19 @@ export const SideRail: React.FC = () => {
       className="hidden xl:flex fixed right-8 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-4 font-mono select-none"
     >
       {/* Current active section number badge */}
-      <div className="text-[11px] font-bold text-accent-lime bg-black/60 px-2 py-1 rounded border border-white/10 backdrop-blur-sm">
+      <div className="text-[11px] font-bold text-emerald-700 dark:text-accent-lime bg-white/90 dark:bg-black/60 px-2 py-1 rounded border border-slate-300 dark:border-white/10 shadow-sm backdrop-blur-sm">
         {activeId}
       </div>
 
       {/* Progress track */}
-      <div className="w-[2px] h-32 bg-white/10 rounded-full relative overflow-hidden">
+      <div className="w-[2px] h-32 bg-slate-200 dark:bg-white/10 rounded-full relative overflow-hidden">
         <div
-          className="w-full bg-accent-lime transition-all duration-150"
+          className="w-full bg-emerald-600 dark:bg-accent-lime transition-all duration-150"
           style={{ height: `${scrollProgress}%` }}
         />
       </div>
 
-      <div className="text-[9px] text-gray-500 tracking-widest uppercase rotate-90 origin-center mt-3">
+      <div className="text-[9px] text-slate-400 dark:text-gray-500 tracking-widest uppercase rotate-90 origin-center mt-3 font-semibold">
         SYSTEM
       </div>
     </aside>

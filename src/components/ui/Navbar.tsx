@@ -72,8 +72,8 @@ export const Navbar: React.FC = () => {
         <nav
           className={`pointer-events-auto flex items-center justify-between gap-4 px-4 md:px-6 py-2.5 rounded-full border transition-all duration-300 max-w-4xl w-full ${
             isScrolled
-              ? 'bg-base-surface/80 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
-              : 'bg-base-surface/40 backdrop-blur-md border-white/5'
+              ? 'bg-white/85 dark:bg-base-surface/80 backdrop-blur-xl border-slate-200 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
+              : 'bg-white/60 dark:bg-base-surface/40 backdrop-blur-md border-slate-200/60 dark:border-white/5'
           }`}
         >
           {/* Left: Brand Logo & Title */}
@@ -89,10 +89,10 @@ export const Navbar: React.FC = () => {
           >
             <CrowLogo size={28} />
             <div className="flex flex-col">
-              <span className="font-display font-bold text-sm tracking-tight text-white group-hover:text-accent-lime transition-colors">
+              <span className="font-display font-bold text-sm tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-accent-lime transition-colors">
                 Abhishek Pandey
               </span>
-              <span className="font-mono text-[9px] text-gray-400 tracking-wider">
+              <span className="font-mono text-[9px] text-slate-500 dark:text-gray-400 tracking-wider">
                 // SILVCROW.DEV
               </span>
             </div>
@@ -118,9 +118,9 @@ export const Navbar: React.FC = () => {
                 openCommand();
               }}
               aria-label="Open Command Palette"
-              className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 hover:border-accent-lime/40 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-accent-lime/40 transition-colors cursor-pointer"
             >
-              <Search size={12} className="text-accent-lime" />
+              <Search size={12} className="text-emerald-600 dark:text-accent-lime" />
               <span className="hidden sm:inline">⌘K</span>
             </button>
 
@@ -132,7 +132,7 @@ export const Navbar: React.FC = () => {
               }}
               aria-label="Toggle Sound Effects"
               title="Toggle Audio Feedback"
-              className="p-1.5 rounded-full text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition-colors cursor-pointer"
+              className="p-1.5 rounded-full text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5 transition-colors cursor-pointer"
             >
               {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} className="opacity-40" />}
             </button>
@@ -145,7 +145,7 @@ export const Navbar: React.FC = () => {
               }}
               aria-label="Toggle Visual Theme"
               title={`Active Theme: ${theme}`}
-              className="p-1.5 rounded-full text-gray-400 hover:text-accent-lime bg-white/5 hover:bg-white/10 border border-white/5 transition-colors cursor-pointer"
+              className="p-1.5 rounded-full text-slate-600 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-accent-lime bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5 transition-colors cursor-pointer"
             >
               {theme === 'crt' ? (
                 <Monitor size={15} className="text-green-400" />
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
-              className="lg:hidden p-1.5 rounded-full text-gray-300 hover:text-white bg-white/5 border border-white/10 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-full text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 cursor-pointer"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -174,22 +174,22 @@ export const Navbar: React.FC = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="lg:hidden fixed inset-x-4 top-20 z-40 bg-base-surface/95 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 shadow-2xl flex flex-col gap-4 font-mono text-sm"
+          className="lg:hidden fixed inset-x-4 top-20 z-40 bg-white/95 dark:bg-base-surface/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-2xl flex flex-col gap-4 font-mono text-sm"
         >
           {NAV_ITEMS.map((item, idx) => (
             <a
               key={item.label}
               href={item.href}
               onClick={(e) => handleNavClick(e, item.href)}
-              className="flex items-center justify-between py-2 text-gray-300 hover:text-accent-lime border-b border-white/5"
+              className="flex items-center justify-between py-2 text-slate-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-accent-lime border-b border-slate-100 dark:border-white/5"
             >
               <span>{item.label}</span>
-              <span className="text-xs text-gray-500 font-mono">0{idx + 1}</span>
+              <span className="text-xs text-slate-400 dark:text-gray-500 font-mono">0{idx + 1}</span>
             </a>
           ))}
-          <div className="pt-2 flex items-center justify-between text-xs text-gray-400">
+          <div className="pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-gray-400">
             <span>Terminal cmd</span>
-            <span className="text-accent-lime font-bold">Press ⌘K</span>
+            <span className="text-emerald-600 dark:text-accent-lime font-bold">Press ⌘K</span>
           </div>
         </motion.div>
       )}
@@ -223,7 +223,7 @@ const NavLinkItem: React.FC<{
       href={item.href}
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
-      className="px-3 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-150 select-none"
+      className="px-3 py-1.5 rounded-full text-slate-700 dark:text-gray-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-all duration-150 select-none"
     >
       <span ref={textRef}>{item.label}</span>
     </a>

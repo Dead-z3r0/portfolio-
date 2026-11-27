@@ -5,9 +5,9 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 
 export const PrinciplesSection: React.FC = () => {
   const icons = [
-    <Cpu size={24} className="text-accent-lime" />,
-    <ShieldCheck size={24} className="text-sky-400" />,
-    <BookOpen size={24} className="text-purple-400" />,
+    <Cpu size={24} className="text-emerald-600 dark:text-accent-lime" />,
+    <ShieldCheck size={24} className="text-sky-600 dark:text-sky-400" />,
+    <BookOpen size={24} className="text-purple-600 dark:text-purple-400" />,
   ];
 
   return (
@@ -23,29 +23,29 @@ export const PrinciplesSection: React.FC = () => {
         {PORTFOLIO_DATA.principles.map((p: { title: string; tagline: string; description: string; provenBy: string }, idx: number) => (
           <div
             key={p.title}
-            className="p-8 rounded-2xl bg-base-surface border border-white/10 hover:border-white/20 transition-all shadow-xl group flex flex-col justify-between"
+            className="p-8 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-sm hover:shadow-md dark:shadow-xl group flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 {icons[idx]}
               </div>
 
-              <h3 className="text-xl font-display font-bold text-white mb-2">
+              <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white mb-2">
                 {p.title}
               </h3>
 
-              <div className="font-mono text-xs text-sky-300/80 mb-4 font-semibold">
+              <div className="font-mono text-xs text-sky-700 dark:text-sky-300/80 mb-4 font-semibold">
                 "{p.tagline}"
               </div>
 
-              <p className="text-sm text-gray-300 font-light leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-gray-300 font-light leading-relaxed">
                 {p.description}
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-white/5 font-mono text-[11px] text-gray-400">
-              <span className="text-gray-500 block text-[10px] uppercase">Validated in:</span>
-              <span className="text-accent-lime font-semibold">{p.provenBy}</span>
+            <div className="pt-6 mt-6 border-t border-slate-100 dark:border-white/5 font-mono text-[11px] text-slate-500 dark:text-gray-400">
+              <span className="text-slate-400 dark:text-gray-500 block text-[10px] uppercase font-bold">Validated in:</span>
+              <span className="text-emerald-700 dark:text-accent-lime font-semibold">{p.provenBy}</span>
             </div>
           </div>
         ))}

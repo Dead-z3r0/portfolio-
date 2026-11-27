@@ -49,7 +49,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-base text-gray-100 selection:bg-accent-lime selection:text-black">
+    <div className="relative min-h-screen bg-base text-slate-900 dark:text-gray-100 selection:bg-accent-lime selection:text-black">
       {/* Preloader Boot Sequence */}
       <Preloader onComplete={() => {}} />
 

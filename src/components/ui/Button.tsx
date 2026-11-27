@@ -51,15 +51,15 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-accent-lime text-black font-semibold hover:bg-[#d4ff66] shadow-[0_0_24px_rgba(198,255,61,0.25)] hover:shadow-[0_0_36px_rgba(198,255,61,0.45)] border border-transparent active:scale-[0.98]',
+      'bg-accent-lime text-black font-semibold hover:bg-[#d4ff66] shadow-[0_0_24px_rgba(198,255,61,0.25)] hover:shadow-[0_0_36px_rgba(198,255,61,0.45)] border border-slate-900/10 dark:border-transparent active:scale-[0.98]',
     electric:
-      'bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-semibold hover:from-blue-400 hover:to-cyan-300 shadow-[0_0_24px_rgba(56,189,248,0.3)] active:scale-[0.98]',
+      'bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold hover:from-blue-500 hover:to-cyan-400 shadow-[0_0_24px_rgba(56,189,248,0.3)] active:scale-[0.98]',
     ghost:
-      'bg-base-surface/80 hover:bg-base-raised text-gray-200 border border-white/10 hover:border-white/20 active:scale-[0.98]',
+      'bg-white dark:bg-base-surface/80 hover:bg-slate-100 dark:hover:bg-base-raised text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/20 active:scale-[0.98]',
     outline:
-      'bg-transparent hover:bg-white/[0.04] text-gray-300 hover:text-white border border-white/15 hover:border-accent-blue/50 active:scale-[0.98]',
+      'bg-transparent hover:bg-slate-100 dark:hover:bg-white/[0.04] text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-white/15 hover:border-sky-500/50 dark:hover:border-accent-blue/50 active:scale-[0.98]',
     subtle:
-      'bg-white/[0.03] hover:bg-white/[0.08] text-gray-400 hover:text-gray-100 border border-white/5 active:scale-[0.98]',
+      'bg-slate-100 dark:bg-white/[0.03] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-gray-100 border border-slate-200 dark:border-white/5 active:scale-[0.98]',
   };
 
   return (

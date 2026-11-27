@@ -8,11 +8,11 @@ export const SkillsSection: React.FC = () => {
   const [activeNode, setActiveNode] = useState<string | null>(null);
 
   const clusterIcons: Record<string, React.ReactNode> = {
-    Languages: <Code size={16} className="text-accent-lime" />,
-    'Frontend & State': <Terminal size={16} className="text-sky-400" />,
-    'Backend & Databases': <Database size={16} className="text-indigo-400" />,
-    'Tools & Systems': <Cpu size={16} className="text-purple-400" />,
-    'Core CS & AI': <Shield size={16} className="text-emerald-400" />,
+    Languages: <Code size={16} className="text-emerald-700 dark:text-accent-lime" />,
+    'Frontend & State': <Terminal size={16} className="text-sky-600 dark:text-sky-400" />,
+    'Backend & Databases': <Database size={16} className="text-indigo-600 dark:text-indigo-400" />,
+    'Tools & Systems': <Cpu size={16} className="text-purple-600 dark:text-purple-400" />,
+    'Core CS & AI': <Shield size={16} className="text-teal-600 dark:text-emerald-400" />,
   };
 
   return (
@@ -29,16 +29,16 @@ export const SkillsSection: React.FC = () => {
         {PORTFOLIO_DATA.skills.clusters.map((cluster: { name: string; description: string; nodes: string[]; relatedProjectIds: string[] }) => (
           <div
             key={cluster.name}
-            className="rounded-2xl bg-base-surface border border-white/10 p-6 shadow-xl relative overflow-hidden group hover:border-white/20 transition-all"
+            className="rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 p-6 shadow-sm hover:shadow-md dark:shadow-xl relative overflow-hidden group hover:border-slate-300 dark:hover:border-white/20 transition-all"
           >
             {/* Cluster Header */}
-            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-white/5">
+            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100 dark:border-white/5">
               {clusterIcons[cluster.name] || <Code size={16} />}
               <div>
-                <h3 className="font-display font-bold text-white text-base">
+                <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">
                   {cluster.name}
                 </h3>
-                <p className="text-[11px] font-mono text-gray-500">
+                <p className="text-[11px] font-mono text-slate-500 dark:text-gray-500">
                   {cluster.description}
                 </p>
               </div>
@@ -58,8 +58,8 @@ export const SkillsSection: React.FC = () => {
                     onMouseLeave={() => setActiveNode(null)}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-accent-lime text-black font-bold border-accent-lime shadow-[0_0_15px_rgba(198,255,61,0.4)] scale-105'
-                        : 'bg-white/[0.03] text-gray-300 border-white/10 hover:border-white/30 hover:bg-white/[0.08]'
+                        ? 'bg-emerald-600 dark:bg-accent-lime text-white dark:text-black font-bold border-emerald-600 dark:border-accent-lime shadow-[0_0_15px_rgba(16,185,129,0.3)] dark:shadow-[0_0_15px_rgba(198,255,61,0.4)] scale-105'
+                        : 'bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-gray-300 border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/30 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
                     }`}
                   >
                     {node}
@@ -69,15 +69,15 @@ export const SkillsSection: React.FC = () => {
             </div>
 
             {/* Related Project Connections */}
-            <div className="mt-6 pt-3 border-t border-white/5 font-mono text-[11px] text-gray-400">
-              <span className="text-gray-500 text-[10px] block uppercase mb-1">
+            <div className="mt-6 pt-3 border-t border-slate-100 dark:border-white/5 font-mono text-[11px] text-slate-600 dark:text-gray-400">
+              <span className="text-slate-500 dark:text-gray-500 text-[10px] block uppercase mb-1 font-semibold">
                 Linked Systems:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {cluster.relatedProjectIds.map((pid: string) => (
                   <span
                     key={pid}
-                    className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[10px]"
+                    className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/30 text-[10px] font-medium"
                   >
                     #{pid}
                   </span>

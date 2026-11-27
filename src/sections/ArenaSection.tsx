@@ -30,20 +30,20 @@ export const ArenaSection: React.FC = () => {
               setSelectedPlatform(p.platform);
               playSound('hover');
             }}
-            className="group relative rounded-2xl bg-base-surface border p-5 transition-all duration-300 hover:-translate-y-1 block"
+            className="group relative rounded-2xl bg-white dark:bg-base-surface border p-5 transition-all duration-300 hover:-translate-y-1 block shadow-sm hover:shadow-md dark:shadow-none"
             style={{
-              borderColor: selectedPlatform === p.platform ? p.color : 'rgba(255,255,255,0.08)',
+              borderColor: selectedPlatform === p.platform ? p.color : 'rgba(15, 23, 42, 0.12)',
               boxShadow: selectedPlatform === p.platform ? `0 0 25px ${p.bgGlow}` : 'none',
             }}
           >
             {/* Top platform bar */}
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/5">
-              <span className="font-mono text-xs text-gray-400 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-white/5">
+              <span className="font-mono text-xs text-slate-500 dark:text-gray-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors font-semibold">
                 {p.platform}
               </span>
               <ArrowUpRight
                 size={14}
-                className="text-gray-500 group-hover:text-white transition-colors"
+                className="text-slate-400 dark:text-gray-500 group-hover:text-slate-900 dark:group-hover:text-white transition-colors"
               />
             </div>
 
@@ -55,29 +55,29 @@ export const ArenaSection: React.FC = () => {
               >
                 {p.rank}
               </div>
-              <div className="font-mono text-xs text-gray-400">
-                Handle: <span className="text-white font-semibold">@{p.handle}</span>
+              <div className="font-mono text-xs text-slate-600 dark:text-gray-400">
+                Handle: <span className="text-slate-900 dark:text-white font-semibold">@{p.handle}</span>
               </div>
             </div>
 
             {/* Metric pill */}
-            <div className="pt-3 border-t border-white/5 font-mono text-[11px] text-gray-300 flex items-center justify-between">
+            <div className="pt-3 border-t border-slate-100 dark:border-white/5 font-mono text-[11px] text-slate-600 dark:text-gray-300 flex items-center justify-between">
               <span>{p.percentile}</span>
-              <span className="text-accent-lime font-bold">{p.rating}</span>
+              <span className="text-emerald-700 dark:text-accent-lime font-bold">{p.rating}</span>
             </div>
           </a>
         ))}
       </div>
 
       {/* Distribution Curve: Top 2.8% Marker */}
-      <div className="p-6 md:p-8 rounded-2xl bg-base-surface/80 border border-white/10 mb-12 relative overflow-hidden">
+      <div className="p-6 md:p-8 rounded-2xl bg-white dark:bg-base-surface/80 border border-slate-200 dark:border-white/10 mb-12 relative overflow-hidden shadow-sm dark:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-xs">
           <div className="flex items-center gap-2">
-            <BarChart3 size={16} className="text-sky-400" />
-            <span className="text-white font-bold">GLOBAL RATING BELL CURVE DISTRIBUTION</span>
+            <BarChart3 size={16} className="text-sky-600 dark:text-sky-400" />
+            <span className="text-slate-900 dark:text-white font-bold">GLOBAL RATING BELL CURVE DISTRIBUTION</span>
           </div>
-          <div className="flex items-center gap-2 text-accent-lime">
-            <span className="w-2 h-2 rounded-full bg-accent-lime animate-ping" />
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-accent-lime font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-accent-lime animate-ping" />
             <span>TOP 2.8% GLOBAL PEAK MARKER</span>
           </div>
         </div>
@@ -88,7 +88,7 @@ export const ArenaSection: React.FC = () => {
             <svg
               viewBox="0 0 1000 120"
               preserveAspectRatio="none"
-              className="w-full h-full stroke-sky-500/40 fill-sky-500/5 stroke-2"
+              className="w-full h-full stroke-sky-600/50 dark:stroke-sky-500/40 fill-sky-500/10 dark:fill-sky-500/5 stroke-2"
             >
               <path d="M 0 115 C 300 115, 450 15, 500 10 C 550 15, 700 115, 1000 115" />
             </svg>
@@ -96,22 +96,22 @@ export const ArenaSection: React.FC = () => {
             {/* Top 2.8% Marker Pin */}
             <div
               className="absolute top-2 left-[88%] -translate-x-1/2 flex flex-col items-center"
-              style={{ filter: 'drop-shadow(0 0 12px rgba(198,255,61,0.6))' }}
+              style={{ filter: 'drop-shadow(0 0 12px rgba(16,185,129,0.4))' }}
             >
-              <div className="px-2.5 py-1 rounded bg-accent-lime text-black font-mono text-[11px] font-bold tracking-tight whitespace-nowrap shadow-lg">
+              <div className="px-2.5 py-1 rounded bg-emerald-600 dark:bg-accent-lime text-white dark:text-black font-mono text-[11px] font-bold tracking-tight whitespace-nowrap shadow-lg">
                 ★ Abhishek: Top 2.8% (Rank 870)
               </div>
-              <div className="w-0.5 h-16 bg-accent-lime mt-1" />
-              <div className="w-2 h-2 rounded-full bg-accent-lime" />
+              <div className="w-0.5 h-16 bg-emerald-600 dark:bg-accent-lime mt-1" />
+              <div className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-accent-lime" />
             </div>
           </div>
 
           {/* Scale Labels */}
-          <div className="flex justify-between font-mono text-[10px] text-gray-500 pt-3 border-t border-white/5">
+          <div className="flex justify-between font-mono text-[10px] text-slate-500 dark:text-gray-500 pt-3 border-t border-slate-100 dark:border-white/5 font-semibold">
             <span>BEGINNER (1200)</span>
             <span>MEDIAN COMPETITOR (1450)</span>
             <span>EXPERT TIER (1650+)</span>
-            <span className="text-accent-lime font-bold">CANDIDATE MASTER+</span>
+            <span className="text-emerald-700 dark:text-accent-lime font-bold">CANDIDATE MASTER+</span>
           </div>
         </div>
       </div>
@@ -120,7 +120,7 @@ export const ArenaSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Honors Feed */}
         <div className="lg:col-span-8 space-y-3">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent-lime font-bold mb-4">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-accent-lime font-bold mb-4">
             <Trophy size={16} />
             <span>Notable Contest Honors & Problem Authoring</span>
           </div>
@@ -130,14 +130,14 @@ export const ArenaSection: React.FC = () => {
               key={honor.id}
               className={`p-4 rounded-xl border transition-all ${
                 honor.highlight
-                  ? 'bg-white/[0.03] border-white/10 hover:border-accent-lime/40'
-                  : 'bg-black/30 border-white/5 hover:border-white/15'
+                  ? 'bg-white dark:bg-white/[0.03] border-slate-300 dark:border-white/10 hover:border-emerald-500/50 dark:hover:border-accent-lime/40 shadow-sm'
+                  : 'bg-slate-50 dark:bg-black/30 border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                <h4 className="text-white font-display font-semibold text-base flex items-center gap-2">
+                <h4 className="text-slate-900 dark:text-white font-display font-semibold text-base flex items-center gap-2">
                   <span>{honor.title}</span>
-                  {honor.highlight && <Flame size={14} className="text-amber-400" />}
+                  {honor.highlight && <Flame size={14} className="text-amber-500 dark:text-amber-400" />}
                 </h4>
                 <Chip
                   size="sm"
@@ -147,7 +147,7 @@ export const ArenaSection: React.FC = () => {
                 </Chip>
               </div>
 
-              <p className="text-xs text-gray-400 font-light leading-relaxed mb-2">
+              <p className="text-xs text-slate-600 dark:text-gray-400 font-light leading-relaxed mb-2">
                 {honor.description}
               </p>
 
@@ -156,7 +156,7 @@ export const ArenaSection: React.FC = () => {
                   href={honor.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-[11px] text-sky-400 hover:text-sky-300 transition-colors"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] text-sky-700 dark:text-sky-400 hover:text-sky-900 dark:hover:text-sky-300 transition-colors font-medium"
                 >
                   <span>Verify Official Record / Certificate</span>
                   <ArrowUpRight size={12} />
@@ -167,41 +167,41 @@ export const ArenaSection: React.FC = () => {
         </div>
 
         {/* Rating History Graph Simulation / Live Fallback Card */}
-        <div className="lg:col-span-4 p-5 rounded-2xl bg-base-surface border border-white/10 font-mono text-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-white/5">
-            <span className="text-gray-400 font-bold flex items-center gap-1.5">
-              <Star size={13} className="text-accent-lime" />
+        <div className="lg:col-span-4 p-5 rounded-2xl bg-white dark:bg-base-surface border border-slate-200 dark:border-white/10 font-mono text-xs space-y-4 shadow-sm dark:shadow-none">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-700 dark:text-gray-400 font-bold flex items-center gap-1.5">
+              <Star size={13} className="text-emerald-600 dark:text-accent-lime" />
               Rating Trajectory
             </span>
-            <span className="text-accent-lime font-bold">1680 PEAK</span>
+            <span className="text-emerald-700 dark:text-accent-lime font-bold">1680 PEAK</span>
           </div>
 
           <div className="space-y-2">
-            <div className="text-[11px] text-gray-400">
+            <div className="text-[11px] text-slate-600 dark:text-gray-400">
               Contest rating progression across competitive division rounds:
             </div>
 
             {/* Bar chart mockup */}
-            <div className="h-36 flex items-end gap-2 pt-4 px-2 bg-black/40 rounded-xl border border-white/5">
+            <div className="h-36 flex items-end gap-2 pt-4 px-2 bg-slate-50 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5">
               {PORTFOLIO_DATA.arena.mockRatingGraph.map((item: { round: string; rating: number }, idx: number) => {
                 const heightPercent = ((item.rating - 1100) / 700) * 100;
                 return (
                   <div key={item.round} className="flex-1 flex flex-col items-center gap-1 group">
                     <div
-                      className="w-full bg-gradient-to-t from-sky-600 to-accent-lime rounded-t transition-all group-hover:brightness-125"
+                      className="w-full bg-gradient-to-t from-sky-600 to-emerald-500 dark:from-sky-600 dark:to-accent-lime rounded-t transition-all group-hover:brightness-110"
                       style={{ height: `${heightPercent}%` }}
                     />
-                    <span className="text-[9px] text-gray-500">R{idx + 1}</span>
+                    <span className="text-[9px] text-slate-500 dark:text-gray-500 font-semibold">R{idx + 1}</span>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          <div className="pt-2 text-[10px] text-gray-500 flex items-center justify-between">
+          <div className="pt-2 text-[10px] text-slate-500 dark:text-gray-500 flex items-center justify-between">
             <span>Verified via Codeforces API</span>
-            <span className="text-emerald-400 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
               Synced
             </span>
           </div>
