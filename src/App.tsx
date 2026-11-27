@@ -1,0 +1,82 @@
+import React from 'react';
+import Lenis from 'lenis';
+import { Preloader } from './components/ui/Preloader';
+import { Navbar } from './components/ui/Navbar';
+import { SideRail } from './components/ui/SideRail';
+import { CustomCursor } from './components/ui/CustomCursor';
+import { CommandPalette } from './components/ui/CommandPalette';
+import { Modal } from './components/ui/Modal';
+import { NoiseOverlay } from './components/ui/NoiseOverlay';
+import { CrtOverlay } from './components/ui/CrtOverlay';
+
+import { HeroSection } from './sections/HeroSection';
+import { AboutSection } from './sections/AboutSection';
+import { ProjectsSection } from './sections/ProjectsSection';
+import { ArenaSection } from './sections/ArenaSection';
+import { ExperienceSection } from './sections/ExperienceSection';
+import { SkillsSection } from './sections/SkillsSection';
+import { PrinciplesSection } from './sections/PrinciplesSection';
+import { ContactSection } from './sections/ContactSection';
+
+import { useEasterEgg } from './hooks/useEasterEgg';
+import { useKonami } from './hooks/useKonami';
+
+export const App: React.FC = () => {
+  // Initialize easter egg hooks
+  useEasterEgg();
+  useKonami();
+
+  // Initialize Lenis smooth scroll
+  React.useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      touchMultiplier: 2,
+    });
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-base text-gray-100 selection:bg-accent-lime selection:text-black">
+      {/* Preloader Boot Sequence */}
+      <Preloader onComplete={() => {}} />
+
+      {/* Global Cursor & Noise Layers */}
+      <CustomCursor />
+      <NoiseOverlay />
+      <CrtOverlay />
+
+      {/* Navigation & Overlays */}
+      <Navbar />
+      <SideRail />
+      <CommandPalette />
+      <Modal />
+
+      {/* Main Page Sections */}
+      <main className="relative z-10">
+        <HeroSection />
+        <AboutSection />
+        <ProjectsSection />
+        <ArenaSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <PrinciplesSection />
+        <ContactSection />
+      </main>
+    </div>
+  );
+};
+
+export default App;
