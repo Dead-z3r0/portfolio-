@@ -4,7 +4,7 @@ import { CrowLogo } from './CrowLogo';
 import { playSound } from '../../lib/utils';
 
 interface PreloaderProps {
-  onComplete: () => void;
+  onComplete?: () => void;
 }
 
 const BOOT_LINES = [
@@ -16,15 +16,23 @@ const BOOT_LINES = [
 ];
 
 export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
+  const [isDone, setIsDone] = useState<boolean>(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        return sessionStorage.getItem('seen_preloader') === 'true';
+      }
+    } catch {
+      // ignore
+    }
+    return false;
+  });
+
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
-    // Check if already shown in this session
-    const hasSeen = sessionStorage.getItem('seen_preloader');
-    if (hasSeen === 'true') {
-      onComplete();
+    if (isDone) {
+      if (onComplete) onComplete();
       return;
     }
 
@@ -36,7 +44,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         }
         return prev;
       });
-    }, 380);
+    }, 320);
 
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
@@ -45,15 +53,17 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           clearInterval(lineInterval);
           setIsDone(true);
           playSound('success');
-          setTimeout(() => {
+          try {
             sessionStorage.setItem('seen_preloader', 'true');
-            onComplete();
-          }, 350);
+          } catch {
+            // ignore
+          }
+          if (onComplete) onComplete();
           return 100;
         }
-        return prev + 4;
+        return prev + 5;
       });
-    }, 70);
+    }, 55);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -67,13 +77,19 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       clearInterval(progressInterval);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [onComplete]);
+  }, [isDone, onComplete]);
 
   const skip = () => {
-    sessionStorage.setItem('seen_preloader', 'true');
+    try {
+      sessionStorage.setItem('seen_preloader', 'true');
+    } catch {
+      // ignore
+    }
     setIsDone(true);
-    onComplete();
+    if (onComplete) onComplete();
   };
+
+  if (isDone) return null;
 
   return (
     <AnimatePresence>
@@ -81,7 +97,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          transition={{ duration: 0.4, ease: 'easeInOut' }}
           className="fixed inset-0 z-[10000] bg-[#07080B] flex flex-col items-center justify-center p-6 text-white font-mono select-none"
         >
           {/* Central Logo */}
