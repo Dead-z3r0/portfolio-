@@ -72,18 +72,16 @@ export const ExperienceSection: React.FC = () => {
 
   // Update active card based on scroll position in viewport
   const updateFocalCard = useCallback(() => {
-    if (!timelineRef.current || cardRefs.current.length === 0) return;
+    const cards = document.querySelectorAll<HTMLElement>('[data-exp-card]');
+    if (cards.length === 0) return;
+
+    // Viewport focal threshold: 45% from top of window
     const focalY = window.innerHeight * 0.45;
     let closestIndex = 0;
-    let minDistance = Infinity;
 
-    cardRefs.current.forEach((el, idx) => {
-      if (!el) return;
+    cards.forEach((el, idx) => {
       const rect = el.getBoundingClientRect();
-      const cardCenter = rect.top + rect.height / 2;
-      const dist = Math.abs(cardCenter - focalY);
-      if (dist < minDistance) {
-        minDistance = dist;
+      if (rect.top <= focalY + 40) {
         closestIndex = idx;
       }
     });
@@ -147,7 +145,7 @@ export const ExperienceSection: React.FC = () => {
   const scrollToCard = (index: number) => {
     setActiveIndex(index);
     playSound('click');
-    const targetEl = cardRefs.current[index];
+    const targetEl = document.querySelector<HTMLElement>(`[data-exp-card="${index}"]`);
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -373,6 +371,7 @@ export const ExperienceSection: React.FC = () => {
                   layout
                   layoutId={`exp-card-${item.id}`}
                   key={item.id}
+                  data-exp-card={idx}
                   ref={(el) => {
                     cardRefs.current[idx] = el;
                   }}
