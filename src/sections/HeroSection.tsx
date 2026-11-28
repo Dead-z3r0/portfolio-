@@ -89,14 +89,14 @@ export const HeroSection: React.FC = () => {
 
       {/* Foreground Hero Content Container */}
       <div className="relative z-10 max-w-5xl mx-auto w-full pt-4">
-        {/* Live Status Chip - Semi-transparent frosted glass */}
+        {/* Live Status Chip - Ultra-sheer semi-transparent boundary */}
         <AnimatePresence>
           {crowFormed && (
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: MOTION_EASINGS.easeOutExpo }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/40 dark:bg-[#0E1016]/40 border border-slate-700/40 dark:border-white/15 mb-6 backdrop-blur-md shadow-sm"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/15 dark:bg-[#0E1016]/15 border border-slate-700/30 dark:border-white/10 mb-6 backdrop-blur-[2px] shadow-sm"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-accent-lime opacity-75" />
@@ -112,7 +112,7 @@ export const HeroSection: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Eyebrow Label - Semi-transparent frosted glass */}
+        {/* Eyebrow Label - Ultra-sheer semi-transparent boundary */}
         <AnimatePresence>
           {crowFormed && (
             <div>
@@ -120,7 +120,7 @@ export const HeroSection: React.FC = () => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08, ease: MOTION_EASINGS.easeOutExpo }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/40 dark:bg-[#0E1016]/40 border border-emerald-500/30 dark:border-accent-lime/30 backdrop-blur-md shadow-sm font-mono text-xs tracking-widest text-emerald-400 dark:text-accent-lime uppercase mb-4 font-semibold"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/15 dark:bg-[#0E1016]/15 border border-emerald-500/25 dark:border-accent-lime/25 backdrop-blur-[2px] shadow-sm font-mono text-xs tracking-widest text-emerald-400 dark:text-accent-lime uppercase mb-4 font-semibold"
               >
                 <Terminal size={14} className="text-emerald-400 dark:text-accent-lime" />
                 <span>{PORTFOLIO_DATA.personal.roleEyebrow}</span>
@@ -129,9 +129,9 @@ export const HeroSection: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Headline - Semi-transparent frosted glass */}
+        {/* Headline - Ultra-sheer semi-transparent boundary */}
         <div className="block mb-5 max-w-4xl">
-          <div className="inline-block px-4 py-3 sm:px-6 sm:py-4 rounded-2xl bg-slate-900/40 dark:bg-[#0E1016]/40 border border-slate-700/40 dark:border-white/15 backdrop-blur-md shadow-sm">
+          <div className="inline-block px-4 py-3 sm:px-6 sm:py-4 rounded-2xl bg-slate-900/15 dark:bg-[#0E1016]/15 border border-slate-700/30 dark:border-white/10 backdrop-blur-[2px] shadow-sm">
             <div className="font-display font-bold tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.12] text-white">
               {headlineLines.map((_, idx) => (
                 <div key={idx} className="overflow-hidden">
@@ -163,7 +163,7 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Subline - Semi-transparent frosted glass */}
+        {/* Subline - Ultra-sheer semi-transparent boundary */}
         <AnimatePresence>
           {crowFormed && (
             <div className="mb-5 max-w-2xl w-fit">
@@ -171,7 +171,7 @@ export const HeroSection: React.FC = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.32, ease: MOTION_EASINGS.easeOutExpo }}
-                className="inline-block px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-slate-900/40 dark:bg-[#0E1016]/40 border border-slate-700/40 dark:border-white/15 backdrop-blur-md shadow-sm"
+                className="inline-block px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-slate-900/15 dark:bg-[#0E1016]/15 border border-slate-700/30 dark:border-white/10 backdrop-blur-[2px] shadow-sm"
               >
                 <p className="text-sm sm:text-base md:text-lg text-slate-200 dark:text-gray-200 font-light leading-relaxed">
                   {PORTFOLIO_DATA.personal.subline}
@@ -181,7 +181,7 @@ export const HeroSection: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Rotating Typewriter Line - Semi-transparent frosted glass */}
+        {/* Rotating Typewriter Line - Ultra-sheer semi-transparent boundary */}
         <AnimatePresence>
           {crowFormed && (
             <div className="mb-8">
@@ -189,7 +189,7 @@ export const HeroSection: React.FC = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.4, ease: MOTION_EASINGS.easeOutExpo }}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/40 dark:bg-[#0E1016]/40 border border-slate-700/40 dark:border-white/15 backdrop-blur-md shadow-sm font-mono text-xs md:text-sm text-slate-300 dark:text-gray-300"
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/15 dark:bg-[#0E1016]/15 border border-slate-700/30 dark:border-white/10 backdrop-blur-[2px] shadow-sm font-mono text-xs md:text-sm text-slate-300 dark:text-gray-300"
               >
                 <Activity size={15} className="text-sky-400 shrink-0" />
                 <span className="text-slate-500">//</span>
