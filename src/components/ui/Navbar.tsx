@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Volume2, VolumeX, Moon, Sun, Monitor, Menu, X } from 'lucide-react';
+import { Search, Volume2, VolumeX, Menu, X } from 'lucide-react';
 import { CrowLogo } from './CrowLogo';
 import { useThemeStore } from '../../stores/useThemeStore';
 import { useCommandStore } from '../../stores/useCommandStore';
@@ -27,7 +27,7 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
 
-  const { theme, toggleTheme, soundEnabled, toggleSound } = useThemeStore();
+  const { soundEnabled, toggleSound } = useThemeStore();
   const { open: openCommand } = useCommandStore();
   const { setCursorType, resetCursor } = useCursorStore();
 
@@ -135,25 +135,6 @@ export const Navbar: React.FC = () => {
               className="p-1.5 rounded-full text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5 transition-colors cursor-pointer"
             >
               {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} className="opacity-40" />}
-            </button>
-
-            {/* Theme Toggle (Dark / Light / CRT Indicator) */}
-            <button
-              onClick={() => {
-                playSound('switch');
-                toggleTheme();
-              }}
-              aria-label="Toggle Visual Theme"
-              title={`Active Theme: ${theme}`}
-              className="p-1.5 rounded-full text-slate-600 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-accent-lime bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/5 transition-colors cursor-pointer"
-            >
-              {theme === 'crt' ? (
-                <Monitor size={15} className="text-green-400" />
-              ) : theme === 'dark' ? (
-                <Sun size={15} />
-              ) : (
-                <Moon size={15} />
-              )}
             </button>
 
             {/* Mobile Hamburger Menu */}

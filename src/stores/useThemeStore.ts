@@ -1,11 +1,10 @@
 import { create } from 'zustand';
 
-type ThemeMode = 'dark' | 'light' | 'crt';
+type ThemeMode = 'dark' | 'crt';
 
 interface ThemeStore {
   theme: ThemeMode;
   soundEnabled: boolean;
-  toggleTheme: () => void;
   setTheme: (theme: ThemeMode) => void;
   toggleSound: () => void;
 }
@@ -13,22 +12,14 @@ interface ThemeStore {
 export const useThemeStore = create<ThemeStore>((set) => ({
   theme: 'dark',
   soundEnabled: true,
-  toggleTheme: () =>
-    set((state) => {
-      const next = state.theme === 'dark' ? 'light' : 'dark';
-      if (typeof document !== 'undefined') {
-        document.documentElement.classList.remove('dark', 'light', 'crt-mode');
-        document.documentElement.classList.add(next);
-      }
-      return { theme: next };
-    }),
   setTheme: (theme) => {
     if (typeof document !== 'undefined') {
-      document.documentElement.classList.remove('dark', 'light', 'crt-mode');
+      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
       if (theme === 'crt') {
-        document.documentElement.classList.add('dark', 'crt-mode');
+        document.documentElement.classList.add('crt-mode');
       } else {
-        document.documentElement.classList.add(theme);
+        document.documentElement.classList.remove('crt-mode');
       }
     }
     set({ theme });

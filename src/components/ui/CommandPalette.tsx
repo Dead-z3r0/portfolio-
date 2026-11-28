@@ -4,8 +4,6 @@ import {
   Search,
   ExternalLink,
   Copy,
-  Moon,
-  Sun,
   FileText,
   Terminal,
   Code2,
@@ -20,7 +18,7 @@ import { playSound } from '../../lib/utils';
 
 export const CommandPalette: React.FC = () => {
   const { isOpen, close } = useCommandStore();
-  const { theme, toggleTheme, setTheme } = useThemeStore();
+  const { setTheme } = useThemeStore();
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -114,14 +112,6 @@ export const CommandPalette: React.FC = () => {
           label: copied ? 'Copied to Clipboard!' : `Copy Email (${PORTFOLIO_DATA.personal.email})`,
           icon: copied ? <Check size={15} className="text-emerald-600 dark:text-accent-lime" /> : <Copy size={15} />,
           action: copyEmail,
-        },
-        {
-          label: `Switch Theme (Current: ${theme})`,
-          icon: theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />,
-          action: () => {
-            toggleTheme();
-            close();
-          },
         },
         {
           label: 'Enable Retro CRT Phosphor Mode',
