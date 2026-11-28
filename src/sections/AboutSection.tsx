@@ -32,7 +32,7 @@ export const AboutSection: React.FC = () => {
       className="py-24 px-4 md:px-8 max-w-6xl mx-auto relative z-10"
     >
       <SectionHeading
-        index="01"
+        index="02"
         label="IDENTITY & EDUCATION"
         title="Engineering speed, atomicity, and privacy."
         subtitle="Bridging theoretical algorithmic mastery with high-throughput production infrastructure."

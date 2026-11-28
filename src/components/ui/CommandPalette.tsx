@@ -68,11 +68,11 @@ export const CommandPalette: React.FC = () => {
     {
       group: 'Jump to Section',
       items: [
+        { label: 'Professional Experience', icon: <Code2 size={15} />, action: () => navigateTo('#experience') },
+        { label: 'About & Academic Background', icon: <FileText size={15} />, action: () => navigateTo('#about') },
         { label: 'Featured Projects', icon: <FolderGit2 size={15} />, action: () => navigateTo('#projects') },
         { label: 'Competitive Programming Arena', icon: <Trophy size={15} />, action: () => navigateTo('#arena') },
-        { label: 'Professional Experience', icon: <Code2 size={15} />, action: () => navigateTo('#experience') },
         { label: 'Technical Skills Constellation', icon: <Terminal size={15} />, action: () => navigateTo('#skills') },
-        { label: 'About & Academic Background', icon: <FileText size={15} />, action: () => navigateTo('#about') },
         { label: 'Get in Touch', icon: <Copy size={15} />, action: () => navigateTo('#contact') },
       ],
     },

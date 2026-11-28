@@ -161,7 +161,7 @@ export const ContactSection: React.FC = () => {
         {/* Left Column: Direct Contact Info & Socials */}
         <div className="lg:col-span-6 space-y-8">
           <SectionHeading
-            index="05"
+            index="08"
             label="DIRECT CHANNELS"
             title="Fast dispatch & verified links."
             subtitle="Send encrypted signal directly to my inbox or phone, or connect across verified competitive and code registries."

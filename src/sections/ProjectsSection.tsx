@@ -36,7 +36,7 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section id="projects" className="py-28 px-4 md:px-8 max-w-7xl mx-auto relative z-10">
       <SectionHeading
-        index="03"
+        index="04"
         label="FEATURED ARCHITECTURES"
         title="High-concurrency systems & on-device intelligence."
         subtitle="Large-scale distributed engines and client-side AI systems built with mathematical rigor and zero compromises."

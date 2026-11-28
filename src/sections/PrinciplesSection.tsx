@@ -13,7 +13,7 @@ export const PrinciplesSection: React.FC = () => {
   return (
     <section className="py-20 px-4 md:px-8 max-w-6xl mx-auto relative z-10">
       <SectionHeading
-        index="06"
+        index="07"
         label="ENGINEERING PHILOSOPHY"
         title="How I think & architect systems."
         subtitle="Three non-negotiable principles guiding every line of concurrent, client-side, and algorithmic code."

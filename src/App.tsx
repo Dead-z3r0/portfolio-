@@ -79,13 +79,13 @@ export const App: React.FC = () => {
       <main className="relative z-10">
         <HeroSection />
         <TechMarquee />
+        <ExperienceSection />
+        <AboutSection />
         <WhatIDoList />
         <ProjectsSection />
         <ArenaSection />
-        <ExperienceSection />
         <SkillsSection />
         <PrinciplesSection />
-        <AboutSection />
         <ContactSection />
       </main>
     </div>

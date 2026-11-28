@@ -18,7 +18,7 @@ export const SkillsSection: React.FC = () => {
   return (
     <section id="skills" className="py-24 px-4 md:px-8 max-w-6xl mx-auto relative z-10">
       <SectionHeading
-        index="05"
+        index="06"
         label="TECHNICAL ECOSYSTEM & STACK"
         title="Constellation of tools, primitives & engines."
         subtitle="Hovering nodes highlights interconnected architectural projects where they were deployed under load."

@@ -194,7 +194,7 @@ export const ExperienceSection: React.FC = () => {
       {/* Section Header */}
       <div className="mb-12">
         <SectionHeading
-          index="04"
+          index="01"
           label="PROFESSIONAL EXPERIENCE"
           title="Production internships, mentoring & system design."
           subtitle="From quant dev workflows and AI system evaluations to high-throughput full-stack platforms."

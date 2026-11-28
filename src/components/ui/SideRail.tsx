@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
 const SECTIONS = [
-  { id: 'about', label: '01' },
-  { id: 'projects', label: '02' },
-  { id: 'arena', label: '03' },
-  { id: 'experience', label: '04' },
-  { id: 'skills', label: '05' },
-  { id: 'contact', label: '06' },
+  { id: 'experience', label: '01' },
+  { id: 'about', label: '02' },
+  { id: 'what-i-do', label: '03' },
+  { id: 'projects', label: '04' },
+  { id: 'arena', label: '05' },
+  { id: 'skills', label: '06' },
+  { id: 'contact', label: '08' },
 ];
 
 export const SideRail: React.FC = () => {

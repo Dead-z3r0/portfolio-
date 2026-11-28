@@ -16,11 +16,11 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#projects' },
   { label: 'CP Arena', href: '#arena' },
   { label: 'Skills', href: '#skills' },
-  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 

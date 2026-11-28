@@ -226,7 +226,7 @@ export const WhatIDoList: React.FC = () => {
   return (
     <section id="what-i-do" className="py-24 px-4 md:px-8 max-w-7xl mx-auto relative z-10">
       <SectionHeading
-        index="02"
+        index="03"
         label="CORE CAPABILITIES"
         title="What I do: engineering at extreme boundaries."
         subtitle="Six disciplines spanning high-throughput concurrency, mathematical problem setting, and client-side hardware AI."

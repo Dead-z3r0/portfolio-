@@ -67,7 +67,7 @@ export const ArenaSection: React.FC = () => {
   return (
     <section id="arena" className="py-24 px-4 md:px-8 max-w-6xl mx-auto relative z-10">
       <SectionHeading
-        index="03"
+        index="05"
         label="COMPETITIVE PROGRAMMING ARENA"
         title="High-octane algorithmic problem solving."
         subtitle="Game-HUD telemetry, global percentile distribution, real-time rating progression, and contest problem authoring."
