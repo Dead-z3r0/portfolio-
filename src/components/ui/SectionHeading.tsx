@@ -40,9 +40,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: MOTION_EASINGS.easeOutExpo }}
-        className={`inline-flex items-center gap-2 font-mono text-xs tracking-wider mb-3 ${
-          align === 'center' ? 'justify-center' : ''
-        }`}
+        className={`inline-flex items-center gap-2 font-mono text-xs tracking-wider mb-3 ${align === 'center' ? 'justify-center' : ''
+          }`}
       >
         <span className="text-accent-lime font-bold">[{index}]</span>
         <span className="text-gray-400 uppercase tracking-widest">// {label}</span>
@@ -79,9 +78,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             delay: prefersReduced ? 0 : 0.16 + titleLines.length * 0.08,
             ease: MOTION_EASINGS.easeOutExpo,
           }}
-          className={`text-gray-400 text-base md:text-lg max-w-2xl font-light leading-relaxed ${
-            align === 'center' ? 'mx-auto' : ''
-          }`}
+          className={`text-gray-400 text-base md:text-lg max-w-2xl font-light leading-relaxed ${align === 'center' ? 'mx-auto' : ''
+            }`}
         >
           {subtitle}
         </motion.p>

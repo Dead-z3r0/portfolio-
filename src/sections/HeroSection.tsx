@@ -112,80 +112,92 @@ export const HeroSection: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Eyebrow Label */}
+        {/* Eyebrow Label with small boundary like status chip */}
         <AnimatePresence>
           {crowFormed && (
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: MOTION_EASINGS.easeOutExpo }}
-              className="font-mono text-xs tracking-widest text-emerald-400 dark:text-accent-lime uppercase mb-4 flex items-center gap-2 font-semibold drop-shadow-sm"
-            >
-              <Terminal size={14} />
-              <span>{PORTFOLIO_DATA.personal.roleEyebrow}</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Headline: Line-by-Line Masked Reveal with 90ms stagger, starts after crow forms */}
-        <div className="mb-6 font-display font-bold tracking-tight text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.08] text-white drop-shadow-md">
-          {headlineLines.map((_, idx) => (
-            <div key={idx} className="overflow-hidden">
+            <div>
               <motion.div
-                initial={{ y: '115%', opacity: 0 }}
-                animate={crowFormed ? { y: '0%', opacity: 1 } : { y: '115%', opacity: 0 }}
-                transition={{
-                  duration: 0.85,
-                  delay: prefersReduced ? 0 : 0.12 + idx * 0.09, // 90ms stagger
-                  ease: MOTION_EASINGS.easeOutExpo,
-                }}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: MOTION_EASINGS.easeOutExpo }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 dark:bg-[#0E1016]/90 border border-slate-700/60 dark:border-white/10 backdrop-blur-md shadow-sm font-mono text-xs tracking-widest text-emerald-400 dark:text-accent-lime uppercase mb-5 font-semibold"
               >
-                {idx === 0 ? (
-                  <>
-                    I build <span className="gradient-silver-blue">fast systems</span>
-                  </>
-                ) : (
-                  <>
-                    and think in{' '}
-                    <span className="text-white hover:text-emerald-400 dark:hover:text-accent-lime transition-colors">
-                      algorithms.
-                    </span>
-                  </>
-                )}
+                <Terminal size={14} className="text-emerald-400 dark:text-accent-lime" />
+                <span>{PORTFOLIO_DATA.personal.roleEyebrow}</span>
               </motion.div>
             </div>
-          ))}
-        </div>
-
-        {/* Subline */}
-        <AnimatePresence>
-          {crowFormed && (
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.32, ease: MOTION_EASINGS.easeOutExpo }}
-              className="text-lg md:text-xl text-slate-300 dark:text-gray-200 max-w-3xl font-light leading-relaxed mb-8 drop-shadow-sm"
-            >
-              {PORTFOLIO_DATA.personal.subline}
-            </motion.p>
           )}
         </AnimatePresence>
 
-        {/* Rotating Typewriter Line */}
+        {/* Headline with small boundary */}
+        <div className="block mb-6 max-w-4xl">
+          <div className="inline-block p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl bg-slate-900/80 dark:bg-[#0E1016]/90 border border-slate-700/60 dark:border-white/10 backdrop-blur-md shadow-sm">
+            <div className="font-display font-bold tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.12] text-white">
+              {headlineLines.map((_, idx) => (
+                <div key={idx} className="overflow-hidden">
+                  <motion.div
+                    initial={{ y: '115%', opacity: 0 }}
+                    animate={crowFormed ? { y: '0%', opacity: 1 } : { y: '115%', opacity: 0 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: prefersReduced ? 0 : 0.12 + idx * 0.09, // 90ms stagger
+                      ease: MOTION_EASINGS.easeOutExpo,
+                    }}
+                  >
+                    {idx === 0 ? (
+                      <>
+                        I build <span className="gradient-silver-blue">fast systems</span>
+                      </>
+                    ) : (
+                      <>
+                        and think in{' '}
+                        <span className="text-white hover:text-emerald-400 dark:hover:text-accent-lime transition-colors">
+                          algorithms.
+                        </span>
+                      </>
+                    )}
+                  </motion.div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Subline with small boundary */}
         <AnimatePresence>
           {crowFormed && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.4, ease: MOTION_EASINGS.easeOutExpo }}
-              className="flex items-center gap-2 font-mono text-xs md:text-sm text-slate-400 dark:text-gray-400 mb-10 h-6"
-            >
-              <Activity size={15} className="text-sky-400 shrink-0" />
-              <span className="text-slate-500">//</span>
-              <span className="text-slate-200 dark:text-gray-200 font-medium transition-all duration-300">
-                {PORTFOLIO_DATA.personal.typewriterLines[typewriterIndex]}
-              </span>
-            </motion.div>
+            <div className="mb-6 max-w-3xl">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.32, ease: MOTION_EASINGS.easeOutExpo }}
+                className="inline-block p-4 sm:p-5 rounded-2xl bg-slate-900/80 dark:bg-[#0E1016]/90 border border-slate-700/60 dark:border-white/10 backdrop-blur-md shadow-sm"
+              >
+                <p className="text-base sm:text-lg md:text-xl text-slate-300 dark:text-gray-200 font-light leading-relaxed">
+                  {PORTFOLIO_DATA.personal.subline}
+                </p>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* Rotating Typewriter Line with small boundary */}
+        <AnimatePresence>
+          {crowFormed && (
+            <div className="mb-8">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.4, ease: MOTION_EASINGS.easeOutExpo }}
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 dark:bg-[#0E1016]/90 border border-slate-700/60 dark:border-white/10 backdrop-blur-md shadow-sm font-mono text-xs md:text-sm text-slate-400 dark:text-gray-300"
+              >
+                <Activity size={15} className="text-sky-400 shrink-0" />
+                <span className="text-slate-500">//</span>
+                <span className="text-slate-200 dark:text-gray-200 font-medium transition-all duration-300">
+                  {PORTFOLIO_DATA.personal.typewriterLines[typewriterIndex]}
+                </span>
+              </motion.div>
+            </div>
           )}
         </AnimatePresence>
 
