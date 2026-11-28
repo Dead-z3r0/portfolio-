@@ -306,10 +306,10 @@ export const ContactSection: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Jane Doe, Jane Street"
+                  placeholder="e.g. Abhishek Pandey, QuantCore"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white font-mono text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent-lime/60 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white font-mono text-sm placeholder:text-gray-500 focus:outline-none focus:border-accent-lime/60 transition-colors"
                 />
               </div>
 
@@ -320,10 +320,10 @@ export const ContactSection: React.FC = () => {
                 <input
                   type="email"
                   required
-                  placeholder="e.g. jane@company.com"
+                  placeholder="e.g. ap7458725@gmail.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white font-mono text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent-lime/60 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white font-mono text-sm placeholder:text-gray-500 focus:outline-none focus:border-accent-lime/60 transition-colors"
                 />
               </div>
 
