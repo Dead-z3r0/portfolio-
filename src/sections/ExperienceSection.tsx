@@ -20,6 +20,7 @@ type FilterCategory = 'All' | 'Engineering' | 'AI' | 'Mentoring';
 export const ExperienceSection: React.FC = () => {
   const [filter, setFilter] = useState<FilterCategory>('All');
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [panelY, setPanelY] = useState<number>(0);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
@@ -69,6 +70,25 @@ export const ExperienceSection: React.FC = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  // Update left HUD panel vertical position to match active card
+  useEffect(() => {
+    const updatePanelY = () => {
+      const activeEl = cardRefs.current[safeActiveIndex];
+      if (activeEl) {
+        setPanelY(activeEl.offsetTop);
+      }
+    };
+
+    updatePanelY();
+    const timer = setTimeout(updatePanelY, 60);
+
+    window.addEventListener('resize', updatePanelY);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updatePanelY);
+    };
+  }, [safeActiveIndex, filteredExperience]);
+
   // Setup GSAP ScrollTriggers
   const setupScrollTriggers = useCallback(() => {
     // Kill existing triggers
@@ -113,11 +133,14 @@ export const ExperienceSection: React.FC = () => {
   const handleFilterClick = (cat: FilterCategory) => {
     setFilter(cat);
     setActiveIndex(0);
+    setPanelY(0);
     setScrollProgress(0);
     playSound('click');
 
     setTimeout(() => {
       ScrollTrigger.refresh();
+      const firstCard = cardRefs.current[0];
+      if (firstCard) setPanelY(firstCard.offsetTop);
     }, 200);
   };
 
@@ -206,11 +229,24 @@ export const ExperienceSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Split Layout: Sticky Left HUD Telemetry + Right Flowing Timeline */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start relative">
-        {/* Sticky Left Telemetry HUD Panel (Desktop Only) */}
-        <div className="hidden lg:block lg:col-span-5 sticky top-28 space-y-6">
-          <div className="p-6 md:p-7 rounded-2xl bg-[#0E1016] border border-white/10 shadow-2xl relative overflow-hidden space-y-6">
+      {/* Main Split Layout: Gliding Left HUD Telemetry + Right Flowing Timeline */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 relative">
+        {/* Gliding Left Telemetry HUD Panel (Desktop Only): travels down & up alongside each active timeline card */}
+        <div className="hidden lg:block lg:col-span-5 relative w-full">
+          <motion.div
+            animate={{ y: panelY }}
+            transition={{
+              type: 'spring',
+              stiffness: 110,
+              damping: 18,
+              mass: 0.7,
+            }}
+            className="p-6 md:p-7 rounded-2xl bg-[#0E1016] border border-white/10 shadow-2xl relative overflow-hidden space-y-6"
+          >
+            {/* Visual Laser Connector: points directly at active timeline node */}
+            <div className="absolute -right-3 top-10 w-3 h-[2px] bg-accent-lime shadow-[0_0_8px_rgba(198,255,61,0.8)]" />
+            <div className="absolute -right-4 top-[37px] w-2 h-2 rounded-full bg-accent-lime shadow-[0_0_12px_rgba(198,255,61,1)]" />
+
             {/* Background subtle cyber grid */}
             <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#38bdf8_1px,transparent_1px),linear-gradient(to_bottom,#38bdf8_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
@@ -311,7 +347,7 @@ export const ExperienceSection: React.FC = () => {
                 })}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Right Column: Full Interactive Timeline with ALL Cards Visible */}
