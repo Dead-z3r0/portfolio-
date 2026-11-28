@@ -20,12 +20,12 @@ type FilterCategory = 'All' | 'Engineering' | 'AI' | 'Mentoring';
 export const ExperienceSection: React.FC = () => {
   const [filter, setFilter] = useState<FilterCategory>('All');
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [panelY, setPanelY] = useState<number>(0);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const leftPanelRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const triggersRef = useRef<ScrollTrigger[]>([]);
 
@@ -70,26 +70,28 @@ export const ExperienceSection: React.FC = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Update left HUD panel vertical position to match active card
-  useEffect(() => {
-    const updatePanelY = () => {
-      const activeEl = cardRefs.current[safeActiveIndex];
-      if (activeEl) {
-        setPanelY(activeEl.offsetTop);
+  // Update active card based on scroll position in viewport
+  const updateFocalCard = useCallback(() => {
+    if (!timelineRef.current || cardRefs.current.length === 0) return;
+    const focalY = window.innerHeight * 0.45;
+    let closestIndex = 0;
+    let minDistance = Infinity;
+
+    cardRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cardCenter = rect.top + rect.height / 2;
+      const dist = Math.abs(cardCenter - focalY);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIndex = idx;
       }
-    };
+    });
 
-    updatePanelY();
-    const timer = setTimeout(updatePanelY, 60);
+    setActiveIndex((prev) => (prev !== closestIndex ? closestIndex : prev));
+  }, []);
 
-    window.addEventListener('resize', updatePanelY);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updatePanelY);
-    };
-  }, [safeActiveIndex, filteredExperience]);
-
-  // Setup GSAP ScrollTriggers
+  // Setup GSAP ScrollTriggers & Scroll Listener
   const setupScrollTriggers = useCallback(() => {
     // Kill existing triggers
     triggersRef.current.forEach((t) => t.kill());
@@ -102,45 +104,42 @@ export const ExperienceSection: React.FC = () => {
     // 1. Overall timeline vertical progress scrub trigger
     const lineTrigger = ScrollTrigger.create({
       trigger: timelineRef.current,
-      start: 'top 55%',
-      end: 'bottom 75%',
-      scrub: 0.3,
+      start: 'top 60%',
+      end: 'bottom 60%',
+      scrub: 0.2,
       onUpdate: (self) => {
         setScrollProgress(self.progress);
+        updateFocalCard();
       },
     });
     triggersRef.current.push(lineTrigger);
 
-    // 2. Per-card intersection triggers to drive activeIndex
-    cardRefs.current.forEach((el, index) => {
-      if (!el) return;
-
-      const cardTrigger = ScrollTrigger.create({
-        trigger: el,
-        start: 'top 55%',
-        end: 'bottom 45%',
-        onEnter: () => setActiveIndex(index),
-        onEnterBack: () => setActiveIndex(index),
+    // 2. Pin the left HUD panel alongside the right timeline
+    if (leftPanelRef.current) {
+      const pinTrigger = ScrollTrigger.create({
+        trigger: timelineRef.current,
+        pin: leftPanelRef.current,
+        start: 'top 120px',
+        end: 'bottom bottom',
+        pinSpacing: false,
+        anticipatePin: 1,
       });
-
-      triggersRef.current.push(cardTrigger);
-    });
+      triggersRef.current.push(pinTrigger);
+    }
 
     ScrollTrigger.refresh();
-  }, [isMobile, prefersReduced, filteredExperience.length]);
+  }, [isMobile, prefersReduced, updateFocalCard]);
 
   // Handle filter selection
   const handleFilterClick = (cat: FilterCategory) => {
     setFilter(cat);
     setActiveIndex(0);
-    setPanelY(0);
     setScrollProgress(0);
     playSound('click');
 
     setTimeout(() => {
       ScrollTrigger.refresh();
-      const firstCard = cardRefs.current[0];
-      if (firstCard) setPanelY(firstCard.offsetTop);
+      updateFocalCard();
     }, 200);
   };
 
@@ -154,32 +153,39 @@ export const ExperienceSection: React.FC = () => {
     }
   };
 
-  // Setup triggers lifecycle
+  // Setup triggers & scroll listener lifecycle
   useEffect(() => {
     const timer = setTimeout(() => {
       setupScrollTriggers();
+      updateFocalCard();
     }, 100);
+
+    // Continuous scroll listener for immediate focal card updates
+    window.addEventListener('scroll', updateFocalCard, { passive: true });
 
     // Refresh on font load
     if (typeof document !== 'undefined' && 'fonts' in document) {
       document.fonts.ready.then(() => {
         ScrollTrigger.refresh();
+        updateFocalCard();
       });
     }
 
     // Refresh on resize
     const handleResize = () => {
       ScrollTrigger.refresh();
+      updateFocalCard();
     };
     window.addEventListener('resize', handleResize);
 
     return () => {
       clearTimeout(timer);
+      window.removeEventListener('scroll', updateFocalCard);
       window.removeEventListener('resize', handleResize);
       triggersRef.current.forEach((t) => t.kill());
       triggersRef.current = [];
     };
-  }, [setupScrollTriggers]);
+  }, [setupScrollTriggers, updateFocalCard]);
 
   return (
     <section
@@ -229,20 +235,12 @@ export const ExperienceSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Split Layout: Gliding Left HUD Telemetry + Right Flowing Timeline */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 relative">
-        {/* Gliding Left Telemetry HUD Panel (Desktop Only): travels down & up alongside each active timeline card */}
-        <div className="hidden lg:block lg:col-span-5 relative w-full">
-          <motion.div
-            animate={{ y: panelY }}
-            transition={{
-              type: 'spring',
-              stiffness: 110,
-              damping: 18,
-              mass: 0.7,
-            }}
-            className="p-6 md:p-7 rounded-2xl bg-[#0E1016] border border-white/10 shadow-2xl relative overflow-hidden space-y-6"
-          >
+      {/* Main Split Layout: Pinned Left HUD Telemetry + Right Flowing Timeline */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start relative">
+        {/* Pinned Left Telemetry HUD Panel (Desktop Only): pinned via GSAP ScrollTrigger & sticky fallback */}
+        <div className="hidden lg:block lg:col-span-5 sticky top-28 self-start w-full">
+          <div ref={leftPanelRef} className="w-full">
+            <div className="p-6 md:p-7 rounded-2xl bg-[#0E1016] border border-white/10 shadow-2xl relative overflow-hidden space-y-6">
             {/* Visual Laser Connector: points directly at active timeline node */}
             <div className="absolute -right-3 top-10 w-3 h-[2px] bg-accent-lime shadow-[0_0_8px_rgba(198,255,61,0.8)]" />
             <div className="absolute -right-4 top-[37px] w-2 h-2 rounded-full bg-accent-lime shadow-[0_0_12px_rgba(198,255,61,1)]" />
@@ -347,8 +345,9 @@ export const ExperienceSection: React.FC = () => {
                 })}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
+      </div>
 
         {/* Right Column: Full Interactive Timeline with ALL Cards Visible */}
         <div ref={timelineRef} className="lg:col-span-7 relative pl-8 sm:pl-10 space-y-8">
