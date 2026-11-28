@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: {
+        canvas: {
           DEFAULT: 'var(--color-base)',
           surface: 'var(--color-surface)',
           raised: 'var(--color-surface-raised)',

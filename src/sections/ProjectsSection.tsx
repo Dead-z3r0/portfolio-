@@ -112,7 +112,7 @@ export const ProjectsSection: React.FC = () => {
                   </h3>
 
                   {/* One-Line Outcome Statement */}
-                  <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
+                  <p className="text-sm sm:text-base text-gray-200 dark:text-gray-200 font-normal leading-relaxed">
                     {meta.outcome}
                   </p>
 
