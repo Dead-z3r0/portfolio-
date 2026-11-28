@@ -12,6 +12,8 @@ import { NoiseOverlay } from './components/ui/NoiseOverlay';
 import { CrtOverlay } from './components/ui/CrtOverlay';
 
 import { HeroSection } from './sections/HeroSection';
+import { TechMarquee } from './components/ui/TechMarquee';
+import { WhatIDoList } from './components/about/WhatIDoList';
 import { AboutSection } from './sections/AboutSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { ArenaSection } from './sections/ArenaSection';
@@ -76,12 +78,14 @@ export const App: React.FC = () => {
       {/* Main Page Sections */}
       <main className="relative z-10">
         <HeroSection />
-        <AboutSection />
+        <TechMarquee />
+        <WhatIDoList />
         <ProjectsSection />
         <ArenaSection />
         <ExperienceSection />
         <SkillsSection />
         <PrinciplesSection />
+        <AboutSection />
         <ContactSection />
       </main>
     </div>

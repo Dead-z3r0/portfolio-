@@ -8,6 +8,7 @@ import { PORTFOLIO_DATA } from '../data/content';
 import { Button } from '../components/ui/Button';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { SilverCrowParticleFlock } from '../components/hero/SilverCrowParticleFlock';
+import { HeroBackdropSlideshow } from '../components/hero/HeroBackdropSlideshow';
 import { playSound } from '../lib/utils';
 import { useReducedMotion, MOTION_EASINGS } from '../lib/motion';
 
@@ -77,6 +78,9 @@ export const HeroSection: React.FC = () => {
       ref={sectionRef}
       className="relative min-h-[96vh] flex flex-col justify-center px-4 md:px-8 pt-24 pb-16 overflow-hidden bg-base"
     >
+      {/* Subtle Monochrome Ken Burns Project Crossfade Backdrop */}
+      <HeroBackdropSlideshow />
+
       {/* Dynamic Particle Assembly & Crow Swarm Dissolution Canvas */}
       <SilverCrowParticleFlock
         scrollProgress={scrollProgress}

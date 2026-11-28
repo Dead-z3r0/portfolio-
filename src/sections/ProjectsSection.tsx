@@ -1,41 +1,275 @@
-import React, { useRef, useState } from 'react';
-import { ExternalLink, Github, Cpu, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Github, Cpu, ShieldCheck, Database } from 'lucide-react';
 import { PORTFOLIO_DATA, Project } from '../data/content';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Chip } from '../components/ui/Chip';
 import { Button } from '../components/ui/Button';
 import { useModalStore } from '../stores/useModalStore';
-import { useCursorStore } from '../stores/useCursorStore';
+import { WalkthroughModal } from '../components/demos/WalkthroughModal';
 import { playSound } from '../lib/utils';
-import { RaceConditionSimulator } from '../components/demos/RaceConditionSimulator';
-import { ZeroTrustRedactor } from '../components/demos/ZeroTrustRedactor';
+import { MOTION_EASINGS } from '../lib/motion';
 
 export const ProjectsSection: React.FC = () => {
   const { openProject } = useModalStore();
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  // Big outcome statements for each project
+  const PROJECT_OUTCOMES: Record<string, { outcome: string; visualType: string; accentColor: string }> = {
+    'ncd-engine': {
+      outcome: 'Atomic CAS state machine handling 10,000+ parallel allocations with 0.00% over-allocation drift and 25ms arrival normalization.',
+      visualType: 'concurrency',
+      accentColor: '#38BDF8',
+    },
+    'zero-trust-ai': {
+      outcome: '100% offline on-device client PII redaction running Hugging Face BERT at locked 60 FPS via WebGPU compute shaders.',
+      visualType: 'webgpu',
+      accentColor: '#A855F7',
+    },
+    'coding-gurukul': {
+      outcome: 'Full-stack platform serving 50+ students with sub-200ms problem synchronization, indexed MongoDB Atlas, and 100% uptime.',
+      visualType: 'fullstack',
+      accentColor: '#C6FF3D',
+    },
+  };
 
   return (
-    <section id="projects" className="py-24 px-4 md:px-8 max-w-6xl mx-auto relative z-10">
+    <section id="projects" className="py-28 px-4 md:px-8 max-w-7xl mx-auto relative z-10">
       <SectionHeading
-        index="02"
-        label="FEATURED SYSTEMS & ARCHITECTURES"
-        title="High-concurrency engines & client-side AI."
-        subtitle="Production-grade distributed systems and zero-trust intelligence engineered with zero compromises."
+        index="03"
+        label="FEATURED ARCHITECTURES"
+        title="High-concurrency systems & on-device intelligence."
+        subtitle="Large-scale distributed engines and client-side AI systems built with mathematical rigor and zero compromises."
       />
 
-      {/* Large Case Study Cards */}
-      <div className="space-y-16">
-        {PORTFOLIO_DATA.projects.map((project: Project, idx: number) => (
-          <ProjectCard key={project.id} project={project} index={idx} onOpen={() => openProject(project)} />
-        ))}
+      {/* Big Image-Led Project Cards Deck with Sibling Dimming */}
+      <div className="space-y-12 mt-12">
+        {PORTFOLIO_DATA.projects.map((project: Project, idx: number) => {
+          const isHovered = hoveredId === project.id;
+          const isDimmed = hoveredId !== null && !isHovered;
+          const meta = PROJECT_OUTCOMES[project.id] || {
+            outcome: project.description,
+            visualType: 'default',
+            accentColor: '#38BDF8',
+          };
+
+          return (
+            <motion.div
+              key={project.id}
+              layout
+              onMouseEnter={() => {
+                setHoveredId(project.id);
+                playSound('hover');
+              }}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => {
+                playSound('click');
+                openProject(project);
+              }}
+              animate={{
+                opacity: isDimmed ? 0.6 : 1,
+                scale: isHovered ? 1.01 : 1,
+              }}
+              transition={{ duration: 0.45, ease: MOTION_EASINGS.easeOutExpo }}
+              className={`group relative rounded-3xl p-6 sm:p-10 transition-colors duration-500 border bg-[#0E1016] overflow-hidden cursor-pointer shadow-2xl select-none ${
+                isHovered ? 'border-white/25' : 'border-white/10'
+              }`}
+              data-cursor="CASE STUDY"
+            >
+              {/* Subtle accent glow behind card */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-700 pointer-events-none rounded-3xl"
+                style={{
+                  background: `radial-gradient(circle at 50% 0%, ${meta.accentColor}, transparent 70%)`,
+                }}
+              />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                {/* Left Content Column */}
+                <div className="lg:col-span-6 space-y-6">
+                  {/* Category Chip & Index */}
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-gray-500 font-bold">
+                      0{idx + 1} //
+                    </span>
+                    <Chip
+                      size="sm"
+                      variant={
+                        project.category.includes('AI')
+                          ? 'purple'
+                          : project.category.includes('Concurrency')
+                          ? 'lime'
+                          : 'blue'
+                      }
+                    >
+                      {project.category}
+                    </Chip>
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-white tracking-tight leading-[1.15] group-hover:text-white transition-colors">
+                    {project.title}
+                  </h3>
+
+                  {/* One-Line Outcome Statement */}
+                  <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
+                    {meta.outcome}
+                  </p>
+
+                  {/* Stack Chips */}
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/5 text-gray-400"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Sliding "View case study ↗" Button on Hover */}
+                  <div className="pt-4 flex items-center gap-3">
+                    <motion.div
+                      animate={{
+                        x: isHovered ? 0 : -6,
+                        opacity: isHovered ? 1 : 0.85,
+                      }}
+                      transition={{ duration: 0.35, ease: MOTION_EASINGS.easeOutExpo }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.06] group-hover:bg-accent-lime group-hover:text-black text-white font-mono text-xs font-bold transition-all shadow-lg border border-white/10 group-hover:border-transparent"
+                    >
+                      <span>View case study</span>
+                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </motion.div>
+
+                    {project.liveUrl && (
+                      <span className="font-mono text-xs text-gray-500 group-hover:text-gray-300 transition-colors">
+                        Live deployment online ↗
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Big Image / Interactive Architecture Hero Panel */}
+                <div className="lg:col-span-6 overflow-hidden rounded-2xl bg-[#141822] border border-white/10 aspect-[16/10] relative flex items-center justify-center shadow-inner">
+                  {/* Subtle Grid underlay */}
+                  <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#38bdf8_1px,transparent_1px),linear-gradient(to_bottom,#38bdf8_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
+
+                  {/* Image with 1.04 Ken Burns Scale on Hover */}
+                  <motion.div
+                    animate={{
+                      scale: isHovered ? 1.04 : 1.0,
+                    }}
+                    transition={{ duration: 0.65, ease: MOTION_EASINGS.easeOutExpo }}
+                    className="w-full h-full p-6 flex flex-col justify-between relative z-10"
+                  >
+                    {/* Architectural Blueprint Visual for Each Project */}
+                    {project.id === 'ncd-engine' ? (
+                      <div className="w-full h-full flex flex-col justify-between font-mono text-xs">
+                        <div className="flex justify-between items-center text-sky-400 border-b border-white/10 pb-2">
+                          <span className="font-bold flex items-center gap-1.5">
+                            <Cpu size={14} />
+                            ATOMIC WAL STATE MACHINE
+                          </span>
+                          <span className="text-accent-lime font-bold">LOCKED 0.00% DRIFT</span>
+                        </div>
+                        <div className="my-auto space-y-2.5 py-4">
+                          <div className="flex justify-between text-gray-400 text-[11px]">
+                            <span>PARALLEL ALLOCATION SIM</span>
+                            <span>10,000 / 10,000</span>
+                          </div>
+                          <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                            <motion.div
+                              className="h-full bg-gradient-to-r from-sky-400 to-accent-lime rounded-full"
+                              animate={{ width: isHovered ? '100%' : '85%' }}
+                              transition={{ duration: 0.8 }}
+                            />
+                          </div>
+                          <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                            <div className="p-2 rounded bg-black/40 border border-white/5 text-gray-300">
+                              <span className="text-gray-500 block text-[9px]">NORMALIZATION</span>
+                              25ms Jitter Bucket
+                            </div>
+                            <div className="p-2 rounded bg-black/40 border border-white/5 text-gray-300">
+                              <span className="text-gray-500 block text-[9px]">AUDIT INTEGRITY</span>
+                              SHA-256 Merkle Block
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-gray-500 flex justify-between border-t border-white/5 pt-2">
+                          <span>Benchmark: 10,000 Parallel</span>
+                          <span className="text-emerald-400">PASSED 100% INVARIANT</span>
+                        </div>
+                      </div>
+                    ) : project.id === 'zero-trust-ai' ? (
+                      <div className="w-full h-full flex flex-col justify-between font-mono text-xs">
+                        <div className="flex justify-between items-center text-purple-400 border-b border-white/10 pb-2">
+                          <span className="font-bold flex items-center gap-1.5">
+                            <ShieldCheck size={14} />
+                            CLIENT WEBGPU INFERENCE
+                          </span>
+                          <span className="text-accent-lime font-bold">AIRPLANE OPERABLE</span>
+                        </div>
+                        <div className="my-auto space-y-2.5 py-4">
+                          <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 text-gray-200 text-xs">
+                            <span className="text-purple-300 font-bold block mb-1">LOCAL TRANSFORMERS RUNTIME</span>
+                            BERT NER model executed completely within browser compute shaders. 0 Bytes cloud transit.
+                          </div>
+                          <div className="flex justify-between text-[11px] text-gray-400">
+                            <span>UI THREAD SPEED</span>
+                            <span className="text-accent-lime font-bold">60 FPS LOCKED</span>
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-gray-500 flex justify-between border-t border-white/5 pt-2">
+                          <span>GDPR & HIPAA Compliant</span>
+                          <span className="text-purple-300">Sub-Word Character Tokenizer</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-full h-full flex flex-col justify-between font-mono text-xs">
+                        <div className="flex justify-between items-center text-accent-lime border-b border-white/10 pb-2">
+                          <span className="font-bold flex items-center gap-1.5">
+                            <Database size={14} />
+                            REAL-TIME MONGODB STREAM
+                          </span>
+                          <span className="text-sky-400 font-bold">100% UPTIME</span>
+                        </div>
+                        <div className="my-auto space-y-2 py-4">
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="p-3 rounded-lg bg-black/40 border border-white/5">
+                              <span className="text-gray-500 text-[10px] block">ACTIVE ENGINEERS</span>
+                              <span className="text-lg font-bold text-white">50+ Students</span>
+                            </div>
+                            <div className="p-3 rounded-lg bg-black/40 border border-white/5">
+                              <span className="text-gray-500 text-[10px] block">API QUERY LATENCY</span>
+                              <span className="text-lg font-bold text-accent-lime">&lt;200ms</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-gray-500 flex justify-between border-t border-white/5 pt-2">
+                          <span>Full-Stack SDLC</span>
+                          <span className="text-accent-lime">Zustand Client Cache</span>
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
 
-      {/* More on GitHub Row */}
-      <div className="mt-16 p-8 rounded-2xl bg-slate-50 dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      {/* Requirement 7: 60-Second Video Architecture Walkthrough */}
+      <WalkthroughModal />
+
+      {/* GitHub Repositories Link */}
+      <div className="mt-16 p-8 rounded-2xl bg-[#0E1016] border border-white/10 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
         <div>
-          <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white mb-1">
+          <h3 className="text-xl font-display font-bold text-white mb-1">
             Explore Open Source Repositories & Tools
           </h3>
-          <p className="text-sm text-slate-600 dark:text-gray-400 font-light">
+          <p className="text-sm text-gray-400 font-light">
             Additional algorithmic solutions, contest editorial codes, and experimental system architectures.
           </p>
         </div>
@@ -52,191 +286,5 @@ export const ProjectsSection: React.FC = () => {
         </a>
       </div>
     </section>
-  );
-};
-
-// 3D Tilt Project Card with Cursor Spotlight
-const ProjectCard: React.FC<{
-  project: Project;
-  index: number;
-  onOpen: () => void;
-}> = ({ project, index, onOpen }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
-  const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50 });
-  const { setCursorType, resetCursor } = useCursorStore();
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    // Spotlight percentage
-    setSpotlightPos({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-    });
-
-    // Gentle 3D Tilt
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotX = ((y - centerY) / centerY) * -4;
-    const rotY = ((x - centerX) / centerX) * 4;
-    setRotateX(rotX);
-    setRotateY(rotY);
-  };
-
-  const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
-    resetCursor();
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setCursorType('view', 'INSPECT')}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-        transition: 'transform 0.15s ease-out',
-      }}
-      className="relative rounded-3xl bg-white dark:bg-[#0E1016] border border-slate-200 dark:border-white/10 p-6 md:p-10 shadow-xl dark:shadow-2xl overflow-hidden group"
-    >
-      {/* Interactive Cursor Spotlight Glow */}
-      <div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(600px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(56, 189, 248, 0.1), transparent 40%)`,
-        }}
-      />
-
-      {/* Top Header: System ID, Category, Quick Links */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-white/5 relative z-10">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-emerald-700 dark:text-accent-lime font-bold">
-            0{index + 1} // ARCHITECTURE
-          </span>
-          <Chip size="sm" variant={project.category.includes('AI') ? 'purple' : 'blue'}>
-            {project.category}
-          </Chip>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <a
-            href={project.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              playSound('click');
-            }}
-            className="p-2 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-lg border border-slate-200 dark:border-white/5 transition-colors"
-            title="GitHub Source Code"
-          >
-            <Github size={16} />
-          </a>
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              playSound('click');
-            }}
-            className="p-2 text-slate-600 dark:text-gray-400 hover:text-emerald-700 dark:hover:text-accent-lime bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-lg border border-slate-200 dark:border-white/5 transition-colors"
-            title="Live Production Deployment"
-          >
-            <ExternalLink size={16} />
-          </a>
-        </div>
-      </div>
-
-      {/* Card Body: Title, Subtitle, Description */}
-      <div className="py-6 relative z-10">
-        <h3
-          onClick={() => {
-            playSound('click');
-            onOpen();
-          }}
-          className="text-2xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-2 cursor-pointer group-hover:text-emerald-700 dark:group-hover:text-accent-lime transition-colors inline-flex items-center gap-2"
-        >
-          <span>{project.title}</span>
-          <ArrowUpRight size={22} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-        </h3>
-        <p className="text-sky-700 dark:text-sky-300/80 font-mono text-xs md:text-sm mb-4 font-medium">
-          {project.subtitle}
-        </p>
-        <p className="text-slate-600 dark:text-gray-300 text-sm md:text-base font-light leading-relaxed max-w-4xl mb-6">
-          {project.description}
-        </p>
-
-        {/* Tech Stack Chips */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {project.stack.map((tech: string) => (
-            <Chip key={tech} size="sm" variant="outline">
-              {tech}
-            </Chip>
-          ))}
-        </div>
-
-        {/* Embedded Interactive Demo / Simulator Section */}
-        {project.hasInteractiveDemo && (
-          <div className="my-6 p-4 md:p-6 rounded-2xl bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/10 font-mono text-xs">
-              <span className="flex items-center gap-2 text-emerald-700 dark:text-accent-lime font-bold">
-                {project.demoType === 'ncd-cas' ? <Cpu size={15} /> : <ShieldCheck size={15} />}
-                <span>
-                  LIVE INTERACTIVE PROOF: {project.demoType === 'ncd-cas' ? 'RACE CONDITION SIMULATOR' : 'ZERO-TRUST REDACTOR'}
-                </span>
-              </span>
-              <span className="text-slate-500 dark:text-gray-500 hidden sm:inline">ENGINE_STATE: READY</span>
-            </div>
-
-            {project.demoType === 'ncd-cas' && <RaceConditionSimulator />}
-            {project.demoType === 'zero-trust-sanitizer' && <ZeroTrustRedactor />}
-          </div>
-        )}
-
-        {/* Metrics Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 border-t border-slate-100 dark:border-white/5 font-mono text-center md:text-left">
-          {project.metrics.map((m: { label: string; value: string }) => (
-            <div key={m.label} className="p-3 bg-slate-50 dark:bg-white/[0.02] rounded-xl border border-slate-200 dark:border-white/5">
-              <div className="text-emerald-700 dark:text-accent-lime text-base md:text-lg font-bold">{m.value}</div>
-              <div className="text-[10px] text-slate-500 dark:text-gray-400 uppercase tracking-wider mt-0.5">
-                {m.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom CTA to trigger full case study */}
-      <div className="pt-4 flex items-center justify-between relative z-10 border-t border-slate-100 dark:border-white/5">
-        <button
-          onClick={() => {
-            playSound('click');
-            onOpen();
-          }}
-          className="text-xs font-mono text-slate-700 dark:text-gray-300 hover:text-emerald-700 dark:hover:text-accent-lime flex items-center gap-2 transition-colors cursor-pointer font-medium"
-        >
-          <span>READ FULL TECHNICAL SPECIFICATION</span>
-          <ArrowUpRight size={14} />
-        </button>
-
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-mono text-sky-700 dark:text-sky-400 hover:text-sky-900 dark:hover:text-sky-300 flex items-center gap-1.5 transition-colors font-medium"
-        >
-          <span>LAUNCH DEMO</span>
-          <ExternalLink size={13} />
-        </a>
-      </div>
-    </div>
   );
 };
