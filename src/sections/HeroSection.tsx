@@ -224,6 +224,7 @@ export const HeroSection: React.FC = () => {
               <MagneticButton strength={0.25}>
                 <a
                   href={PORTFOLIO_DATA.personal.resumeUrl}
+                  download="Abhishek_Pandey_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

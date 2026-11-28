@@ -109,6 +109,17 @@ export const CommandPalette: React.FC = () => {
       group: 'System Actions',
       items: [
         {
+          label: 'Download Résumé (PDF)',
+          icon: <FileText size={15} />,
+          action: () => {
+            const link = document.createElement('a');
+            link.href = PORTFOLIO_DATA.personal.resumeUrl;
+            link.download = 'Abhishek_Pandey_Resume.pdf';
+            link.click();
+            close();
+          },
+        },
+        {
           label: copied ? 'Copied to Clipboard!' : `Copy Email (${PORTFOLIO_DATA.personal.email})`,
           icon: copied ? <Check size={15} className="text-emerald-600 dark:text-accent-lime" /> : <Copy size={15} />,
           action: copyEmail,
