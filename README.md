@@ -1,50 +1,66 @@
 # Abhishek Pandey — Portfolio | "Signal in the System"
 
-> Production-ready, award-caliber personal portfolio for **Abhishek Pandey (SilverCrow)**: CS Undergrad at IIIT Vadodara, Quant Dev & AI Intern @ QuantCore, Codeforces Expert (Top 2.8%), and Knight on LeetCode.
+> Production-ready, award-caliber personal portfolio and interactive engineering showcase for **Abhishek Pandey (SilverCrow)**: B.Tech CSE Undergrad at IIIT Vadodara ('28), Quant Dev & AI Intern @ QuantCore, Codeforces Expert (Top 2.8%), and LeetCode Knight (Top 5%).
 
-[![React](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC.svg)](https://tailwindcss.com/)
-[![Lenis](https://img.shields.io/badge/Lenis-Smooth_Scroll-black.svg)](https://lenis.darkroom.engineering/)
+[![Live Deployment](https://img.shields.io/badge/Live_Deployment-portfolio--liart--phi--27.vercel.app-CCFF00?style=for-the-badge&logo=vercel&logoColor=black)](https://portfolio-liart-phi-27.vercel.app/)
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Gemini AI](https://img.shields.io/badge/Gemini_API-Flash--Lite-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Lenis](https://img.shields.io/badge/Lenis-Smooth_Scroll-black?style=flat-square)](https://lenis.darkroom.engineering/)
+
+---
+
+## 🌐 Live URL
+👉 **[https://portfolio-liart-phi-27.vercel.app/](https://portfolio-liart-phi-27.vercel.app/)**  
+*(Open with `?chat=open` to launch directly into the AI Recruiter Chatbot: [portfolio-liart-phi-27.vercel.app/?chat=open](https://portfolio-liart-phi-27.vercel.app/?chat=open))*
 
 ---
 
 ## ⚡ Design Concept: "Signal in the System"
 
-Combines three engineering identities in a unified, editorial visual language:
-1. **Competitive Programmer**: Leaderboard HUD, real rank badges (Codeforces Expert Blue, LeetCode Knight Orange, CodeChef Purple, Eolymp Emerald), horizontal bell curve distribution with glowing **Top 2.8%** marker, rating trajectory chart.
-2. **Systems / Concurrency Engineer**: Interactive **Race Condition Simulator** demonstrating Naive vs. Atomic Compare-And-Swap (CAS) inventory control under 10,000 parallel investor requests, live order books, and SHA-256 cryptographic audit chain.
-3. **Privacy / AI Engineer**: Interactive **Zero-Trust AI Data Sanitizer** running Hugging Face BERT NER locally inside client-side WebGPU threads with 0 bytes transmitted.
-
----
-
-## 🛠 Tech Stack
-
-- **Framework**: React 18 + TypeScript + Vite
-- **Styling**: Tailwind CSS + Custom CSS Variables + Design Tokens
-- **Animations**: Framer Motion + Canvas Data-Packet Particles
-- **Smooth Scroll**: Lenis
-- **State Management**: Zustand (Theme, Cursor, Command Palette, Modals)
-- **Audio Feedback**: Web Audio API Synthesizer (Zero external audio file dependencies)
-- **Icons**: Lucide React
-- **Easter Eggs**: Canvas Confetti
+Combines three technical engineering identities into a unified, editorial dark-mode visual experience:
+1. **Competitive Programmer**: Real-time rank metrics (Codeforces Expert Blue, LeetCode Knight Orange, CodeChef 4-Star, Eolymp Emerald), interactive rating trajectories, and normal bell curve distribution with a glowing **Top 2.8%** marker.
+2. **Systems / Concurrency Engineer**: Interactive **Race Condition Simulator** demonstrating Naive vs. Atomic Compare-And-Swap (CAS) inventory control under 10,000 parallel investor requests, live order books, and SHA-256 cryptographic audit verification.
+3. **AI & High-Performance Systems Builder**: Embedded **"Chat with My Resume" AI Assistant** powered by Google Gemini, plus the interactive **Zero-Trust AI Data Sanitizer** running local Hugging Face BERT NER on-device via WebGPU.
 
 ---
 
 ## 🚀 Key Features
 
-- **Terminal Preloader**: Interactive boot sequence (`> initializing abhishek.dev ...`) skippable with `ESC`, shown once per session.
-- **Custom Cursor**: Reactive dual-ring cursor that morphs into `EXPLORE` on case study cards, magnifier on text, and crow insignia on brand logo. Disabled on touch.
-- **Command Palette (`⌘K` / `Ctrl+K`)**: Rapid navigation, deep-links to projects, quick copy email, resume download, and platform shortcuts.
-- **Interactive Architecture Simulators**:
-  - `Race Condition Simulator`: Toggle between Naive and CAS Engine; watch 10,000 requests fire and verify 0 over-allocation.
-  - `Zero-Trust Redactor`: Sample enterprise paragraph with fake PII; sweep black redaction bars and verify 0 bytes cloud transit.
+### 🤖 1. Interactive "Chat with My Resume" AI
+- **Strict Context Guardrails**: Injects verified resume data directly into LLM `systemInstruction`. Answers recruiter inquiries exclusively based on verified facts and politely refuses out-of-context prompts.
+- **Vercel Serverless Proxy (`/api/chat`)**: Keeps API keys protected on the server side with 500-char per message limits, 6-message conversation trimming, and IP rate limiting (15 req/min).
+- **Resilient Multi-Model Failover**: Automatically cascades across `gemini-flash-lite-latest`, `gemini-3.5-flash-lite`, and `gemini-3.5-flash` with zero-delay thinking config and direct client-side fallback.
+- **Deep-Link Auto Open**: Opening the URL with `?chat=open` automatically expands the chat drawer (ideal for links inside PDF resumes).
+- **Rich In-Chat Markdown & Formatting**: Custom-styled bullet lists with glowing lime dots (`•`), monospace tech chips, and bold white typography.
+
+### 🎮 2. Interactive Architecture Simulators
+- **Race Condition Simulator**: Live side-by-side stress test of Naive inventory allocation vs. Atomic CAS + SQLite WAL locking under 10,000 concurrent investor requests.
+- **Zero-Trust AI Data Sanitizer**: Interactive client-side PII redactor running Hugging Face BERT directly on Web Workers / WebGPU with 0 bytes transmitted to any server.
+
+### 🖥️ 3. Editorial Cyberpunk & Terminal Polish
+- **Interactive Terminal Preloader**: Boot sequence (`> initializing abhishek.dev ...`) skippable with `ESC`, cached per session.
+- **Custom Reactive Cursor**: Dual-ring cursor morphing into `EXPLORE` on case studies, magnifier on text, and crow insignia on brand elements (auto-disabled on touch devices).
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Rapid keyboard navigation, deep-links, instant email copy, resume download, and platform shortcuts.
+- **Synthesized Audio Engine**: Zero-dependency Web Audio API sound synthesizer with mechanical switch, click, and hum effects.
 - **Easter Eggs**:
-  - Type `sudo hire abhishek` anywhere to trigger a celebratory confetti cannon and jump to contact.
+  - Type `sudo hire abhishek` anywhere to trigger a celebratory confetti cannon.
   - Enter the **Konami Code** (`↑ ↑ ↓ ↓ ← → ← → B A`) to trigger retro CRT green phosphor scanline mode.
 - **Live IST Clock**: Real-time Indian Standard Time (UTC+5:30) tracker in footer.
-- **Light/Dark & CRT Modes**: Complete color tokens designed for all visual modes.
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend**: React 18, TypeScript, Vite 5, Tailwind CSS
+- **Animations & Effects**: Framer Motion, Canvas Particle Grid, Canvas Confetti
+- **Audio Feedback**: Custom Web Audio API Synthesizer (Zero external MP3 dependencies)
+- **AI & Serverless**: Google Gemini API, Vercel Serverless Functions (`/api/chat`)
+- **Smooth Scroll**: Lenis
+- **State Management**: Zustand
+- **Icons**: Lucide React
 
 ---
 
@@ -52,99 +68,109 @@ Combines three engineering identities in a unified, editorial visual language:
 
 ```text
 Portfolio_web/
-├── index.html                   # HTML entry point with JSON-LD SEO schema
-├── package.json                 # Dependencies and build scripts
-├── vite.config.ts               # Vite build configuration & path aliases
-├── tailwind.config.js           # Design tokens, colors, and typography
+├── api/
+│   └── chat.ts                  # Vercel Serverless API proxy with rate limiting & guardrails
+├── public/
+│   ├── Abhishek_Pandey_Resume.pdf# Downloadable resume PDF
+│   ├── crow-icon.svg            # Minimal faceted origami crow logo
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
 │   ├── App.tsx                  # Root application component
 │   ├── main.tsx                 # React entry point
-│   ├── data/
-│   │   └── content.ts           # Single typed content file (ALL TEXT & LINKS LIVE HERE)
+│   ├── vite-env.d.ts            # Environment type definitions
 │   ├── components/
-│   │   ├── ui/                  # Buttons, Chips, Cursor, Modals, CrowLogo, SideRail
-│   │   └── demos/               # RaceConditionSimulator, ZeroTrustRedactor
-│   ├── sections/                # Hero, About, Projects, Arena, Experience, Skills, Principles, Contact
-│   ├── stores/                  # Zustand state stores (Theme, Cursor, Command, Modal)
-│   ├── hooks/                   # useKonami, useEasterEgg, useScrollSpy
-│   ├── lib/                     # utils.ts, Web Audio synthesizer, text scramble
-│   └── styles/                  # globals.css, theme CSS variables, scanlines
-└── public/
-    ├── crow-icon.svg            # Minimal faceted origami crow logo
-    ├── robots.txt
-    └── sitemap.xml
+│   │   ├── about/               # About section components & interactive lists
+│   │   ├── chat/
+│   │   │   └── ChatWidget.tsx   # Floating AI Recruiter Assistant UI with markdown parsing
+│   │   ├── demos/
+│   │   │   ├── RaceConditionSimulator.tsx  # Concurrency & CAS state machine demo
+│   │   │   └── ZeroTrustRedactor.tsx       # On-device WebGPU PII sanitizer demo
+│   │   └── ui/                  # Buttons, Chips, Cursor, Modals, Navbar, CommandPalette
+│   ├── data/
+│   │   ├── content.ts           # Typed content for all portfolio sections
+│   │   └── resumeData.ts        # Official verified resume schema & Gemini system prompt
+│   ├── sections/                # Hero, About, Projects, Arena, Experience, Skills, Contact
+│   ├── services/
+│   │   └── chatService.ts       # Resilient API communication & client fallback
+│   ├── stores/                  # Zustand state stores (useChatStore, useThemeStore, etc.)
+│   ├── hooks/                   # useKonami, useEasterEgg, useScrollSpy, useSound
+│   └── lib/                     # utils.ts, Web Audio synthesizer, motion presets
+├── tailwind.config.js           # Design tokens, custom palette, and typography
+├── vite.config.ts               # Build optimization, code splitting, and aliases
+└── package.json
 ```
 
 ---
 
-## ⚙️ Quick Start
+## ⚙️ Quick Start (Local Development)
 
-### 1. Install Dependencies
+### 1. Clone & Install Dependencies
 ```bash
+git clone https://github.com/Dead-z3r0/portfolio-.git
+cd portfolio-
 npm install
 ```
 
-### 2. Run Local Development Server
+### 2. Configure Environment Variables
+Create a `.env` file in the root directory:
+```env
+# Gemini API Key for AI Resume Chatbot
+GEMINI_API_KEY=your_gemini_api_key_here
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+
+# Optional Formspree endpoint for contact form
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
+```
+
+### 3. Start Development Server
 ```bash
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+Open **`http://localhost:5173`** in your browser.
 
-### 3. Production Build
+### 4. Build for Production
 ```bash
 npm run build
-```
-Verify production bundle with:
-```bash
 npm run preview
 ```
 
 ---
 
-## 🔧 Environment Variables (`.env.example`)
+## 🚢 Deployment (Vercel)
 
-Create a `.env` file in the root if you wish to connect Formspree for contact transmissions:
+The portfolio is architected for zero-configuration deployment on **Vercel**:
 
-```env
-# Optional Formspree endpoint for contact form submissions
-VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
-```
-
----
-
-## 🚢 Deploying to Vercel
-
-### Option 1: Vercel CLI
-```bash
-npm install -g vercel
-vercel
-```
-
-### Option 2: GitHub Integration
-1. Push this repository to GitHub:
+1. Push your changes to GitHub:
    ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit of award-winning portfolio"
-   git branch -M main
-   git remote add origin https://github.com/Dead-z3r0/portfolio.git
-   git push -u origin main
+   git push origin main
    ```
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Framework Preset: **Vite**
-4. Root Directory: `./`
-5. Click **Deploy**.
+2. In your **[Vercel Dashboard](https://vercel.com/)**:
+   - Go to your Project $\rightarrow$ **Settings** $\rightarrow$ **Environment Variables**.
+   - Add:
+     - `GEMINI_API_KEY`: *(Your Google Gemini API Key)*
+     - `VITE_GEMINI_API_KEY`: *(Same key for client dev fallback)*
+   - Select **Production**, **Preview**, and **Development**.
+3. Redeploy — Vercel automatically deploys the frontend SPA and routes `/api/chat` as a serverless function.
 
 ---
 
 ## 👤 Author
 
-**Abhishek Pandey (SilverCrow)**
-- **Email**: [ap7458725@gmail.com](mailto:ap7458725@gmail.com)
-- **Phone**: +91 92658 66132
-- **LinkedIn**: [linkedin.com/in/abhishek-pandey-659104315](https://www.linkedin.com/in/abhishek-pandey-659104315/)
-- **GitHub**: [github.com/Dead-z3r0](https://github.com/Dead-z3r0)
-- **Codeforces**: [codeforces.com/profile/SilverCrow429](https://codeforces.com/profile/SilverCrow429)
-- **LeetCode**: [leetcode.com/u/SilverCrow431](https://leetcode.com/u/SilverCrow431/)
-- **CodeChef**: [codechef.com/users/silvercrow430](https://www.codechef.com/users/silvercrow430)
-- **Eolymp**: [eolymp.com/en/users/Silvercrow_433](https://eolymp.com/en/users/Silvercrow_433)
+**Abhishek Pandey (SilverCrow)**  
+*Quant Dev & AI Intern @ QuantCore · B.Tech CSE @ IIIT Vadodara*
+
+- 🌐 **Live Portfolio**: [portfolio-liart-phi-27.vercel.app](https://portfolio-liart-phi-27.vercel.app/)
+- 📧 **Email**: [ap7458725@gmail.com](mailto:ap7458725@gmail.com)
+- 💼 **LinkedIn**: [linkedin.com/in/abhishek-pandey-41853531b](https://www.linkedin.com/in/abhishek-pandey-41853531b)
+- 🐙 **GitHub**: [@Dead-z3r0](https://github.com/Dead-z3r0)
+- ⚔️ **Codeforces**: [SilverCrow429](https://codeforces.com/profile/SilverCrow429) (Peak: 1680, Expert, Top 2.8%)
+- ⚡ **LeetCode**: [SilverCrow431](https://leetcode.com/u/SilverCrow431/) (Peak: 1912, Knight, Top 5%)
+- 🌟 **CodeChef**: [SilverCrow430](https://www.codechef.com/users/silvercrow430) (4-Star, 1820)
+- 🏆 **Eolymp**: [SilverCrow_433](https://eolymp.com/en/users/Silvercrow_433) (Author & Expert)
+
+---
+
+<div align="center">
+  <sub>Designed & Developed with precision by Abhishek Pandey · Vadodara, India</sub>
+</div>
