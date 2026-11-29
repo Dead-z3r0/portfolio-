@@ -8,6 +8,7 @@ import { SideRail } from './components/ui/SideRail';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { CommandPalette } from './components/ui/CommandPalette';
 import { Modal } from './components/ui/Modal';
+import { ChatWidget } from './components/chat/ChatWidget';
 import { NoiseOverlay } from './components/ui/NoiseOverlay';
 import { CrtOverlay } from './components/ui/CrtOverlay';
 
@@ -74,6 +75,7 @@ export const App: React.FC = () => {
       <SideRail />
       <CommandPalette />
       <Modal />
+      <ChatWidget />
 
       {/* Main Page Sections */}
       <main className="relative z-10">

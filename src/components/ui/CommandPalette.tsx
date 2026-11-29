@@ -10,8 +10,10 @@ import {
   FolderGit2,
   Trophy,
   Check,
+  Sparkles,
 } from 'lucide-react';
 import { useCommandStore } from '../../stores/useCommandStore';
+import { useChatStore } from '../../stores/useChatStore';
 import { useThemeStore } from '../../stores/useThemeStore';
 import { PORTFOLIO_DATA } from '../../data/content';
 import { playSound } from '../../lib/utils';
@@ -108,6 +110,14 @@ export const CommandPalette: React.FC = () => {
     {
       group: 'System Actions',
       items: [
+        {
+          label: 'Chat with Resume AI Assistant',
+          icon: <Sparkles size={15} className="text-accent-lime" />,
+          action: () => {
+            close();
+            useChatStore.getState().openChat();
+          },
+        },
         {
           label: 'Download Résumé (PDF)',
           icon: <FileText size={15} />,

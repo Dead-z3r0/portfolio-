@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, FileText, ArrowRight, Activity, Terminal } from 'lucide-react';
+import { ArrowDown, FileText, ArrowRight, Activity, Terminal, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useChatStore } from '../stores/useChatStore';
 
 import { PORTFOLIO_DATA } from '../data/content';
 import { Button } from '../components/ui/Button';
@@ -232,6 +233,20 @@ export const HeroSection: React.FC = () => {
                     Download Résumé
                   </Button>
                 </a>
+              </MagneticButton>
+
+              <MagneticButton strength={0.25}>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => {
+                    playSound('switch');
+                    useChatStore.getState().openChat();
+                  }}
+                  icon={<Sparkles size={16} className="text-accent-lime" />}
+                >
+                  Chat with Résumé
+                </Button>
               </MagneticButton>
             </motion.div>
           )}

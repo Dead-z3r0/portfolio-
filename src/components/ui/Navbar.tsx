@@ -1,9 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Volume2, VolumeX, Menu, X, ArrowUpRight, Cpu, ShieldCheck, Database } from 'lucide-react';
+import { Search, Volume2, VolumeX, Menu, X, ArrowUpRight, Cpu, ShieldCheck, Database, Sparkles } from 'lucide-react';
 import { CrowLogo } from './CrowLogo';
 import { useThemeStore } from '../../stores/useThemeStore';
 import { useCommandStore } from '../../stores/useCommandStore';
+import { useChatStore } from '../../stores/useChatStore';
 import { useCursorStore } from '../../stores/useCursorStore';
 import { useModalStore } from '../../stores/useModalStore';
 import { PORTFOLIO_DATA } from '../../data/content';
@@ -147,8 +148,22 @@ export const Navbar: React.FC = () => {
             })}
           </div>
 
-          {/* Right: Quick Controls (Command, Sound, Mobile Menu) */}
+          {/* Right: Quick Controls (Chat, Command, Sound, Mobile Menu) */}
           <div className="flex items-center gap-2">
+            {/* AI Resume Chat Trigger */}
+            <button
+              onClick={() => {
+                playSound('switch');
+                useChatStore.getState().openChat();
+              }}
+              aria-label="Open AI Resume Assistant"
+              title="Chat with Abhishek's Resume AI"
+              className="hidden sm:flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-accent-lime/10 hover:bg-accent-lime/20 text-accent-lime border border-accent-lime/30 transition-colors cursor-pointer"
+            >
+              <Sparkles size={12} />
+              <span>AI Chat</span>
+            </button>
+
             {/* Command Palette Trigger */}
             <button
               onClick={() => {
