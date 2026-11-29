@@ -16,6 +16,82 @@ import { sendChatMessage } from '../../services/chatService';
 import { playSound } from '../../lib/utils';
 import { MOTION_EASINGS } from '../../lib/motion';
 
+/**
+ * Formats assistant text by parsing bold tokens, code spans, and bullet lists cleanly
+ * without showing raw markdown asterisks or hyphens.
+ */
+function renderFormattedMessage(content: string): React.ReactNode {
+  const lines = content.split('\n');
+  const renderedBlocks: React.ReactNode[] = [];
+  let currentListItems: React.ReactNode[] = [];
+
+  const parseInline = (text: string) => {
+    // Split by bold (**...**) and inline code (`...`)
+    const tokens = text.split(/(\*\*.*?\*\*|`.*?`)/g);
+    return tokens.map((token, i) => {
+      if (token.startsWith('**') && token.endsWith('**')) {
+        return (
+          <strong key={i} className="text-white font-semibold">
+            {token.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (token.startsWith('`') && token.endsWith('`')) {
+        return (
+          <code
+            key={i}
+            className="font-mono text-accent-lime bg-white/10 px-1.5 py-0.5 rounded text-xs mx-0.5"
+          >
+            {token.slice(1, -1)}
+          </code>
+        );
+      }
+      return token;
+    });
+  };
+
+  const flushList = (key: string) => {
+    if (currentListItems.length > 0) {
+      renderedBlocks.push(
+        <ul key={key} className="space-y-1.5 my-2 pl-0.5">
+          {currentListItems}
+        </ul>
+      );
+      currentListItems = [];
+    }
+  };
+
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      flushList(`flush-${idx}`);
+      return;
+    }
+
+    // Match bullet items starting with - or *
+    const bulletMatch = trimmed.match(/^[-*]\s+(.*)$/);
+    if (bulletMatch) {
+      const itemContent = bulletMatch[1];
+      currentListItems.push(
+        <li key={`li-${idx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-200">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent-lime shrink-0 mt-2" />
+          <span className="flex-1 leading-relaxed">{parseInline(itemContent)}</span>
+        </li>
+      );
+    } else {
+      flushList(`flush-${idx}`);
+      renderedBlocks.push(
+        <p key={`p-${idx}`} className="my-1 text-xs sm:text-sm text-gray-200 leading-relaxed">
+          {parseInline(trimmed)}
+        </p>
+      );
+    }
+  });
+
+  flushList('flush-final');
+  return renderedBlocks;
+}
+
 export const ChatWidget: React.FC = () => {
   const {
     isOpen,
@@ -253,7 +329,11 @@ export const ChatWidget: React.FC = () => {
                           : 'bg-[#151821] text-gray-200 border border-white/10 rounded-tl-none'
                       }`}
                     >
-                      <p className="whitespace-pre-wrap">{msg.content}</p>
+                      {isUser ? (
+                        <p className="whitespace-pre-wrap">{msg.content}</p>
+                      ) : (
+                        <div>{renderFormattedMessage(msg.content)}</div>
+                      )}
                     </div>
                   </motion.div>
                 );
