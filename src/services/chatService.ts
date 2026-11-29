@@ -36,11 +36,26 @@ export async function sendChatMessage(messages: ChatPayloadMessage[]): Promise<s
   const clientApiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || '';
 
   if (clientApiKey) {
-    const CANDIDATE_MODELS = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-flash-lite-latest'];
+    const CANDIDATE_MODELS = [
+      'gemini-flash-lite-latest',
+      'gemini-3.5-flash-lite',
+      'gemini-3.5-flash',
+      'gemini-3.7-flash',
+    ];
 
     for (const model of CANDIDATE_MODELS) {
       try {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${clientApiKey}`;
+        const generationConfig: Record<string, any> = {
+          temperature: 0.1,
+          maxOutputTokens: 1000,
+        };
+
+        // Only send thinkingConfig to models that support reasoning configuration
+        if (model.includes('3.5-flash') && !model.includes('lite')) {
+          generationConfig.thinkingConfig = { thinkingBudget: 0 };
+        }
+
         const payload = {
           systemInstruction: {
             parts: [{ text: RESUME_SYSTEM_PROMPT }],
@@ -49,13 +64,7 @@ export async function sendChatMessage(messages: ChatPayloadMessage[]): Promise<s
             role: m.role === 'assistant' ? 'model' : 'user',
             parts: [{ text: m.content.slice(0, 500) }],
           })),
-          generationConfig: {
-            temperature: 0.1,
-            maxOutputTokens: 1000,
-            thinkingConfig: {
-              thinkingBudget: 0,
-            },
-          },
+          generationConfig,
         };
 
         const directRes = await fetch(endpoint, {
@@ -76,7 +85,14 @@ export async function sendChatMessage(messages: ChatPayloadMessage[]): Promise<s
     }
   }
 
-  // 3. Informative Mock Fallback when running locally without an active Gemini key
+  // 3. Fallback when API traffic or rate limit occurs
+  if (clientApiKey) {
+    return (
+      "Abhishek Pandey is a B.Tech CSE student at IIIT Vadodara ('28) and Quant Dev & AI Intern at QuantCore. " +
+      "He specializes in high-concurrency systems (10,000+ req/s), on-device WebGPU AI, and is a Codeforces Expert & LeetCode Knight."
+    );
+  }
+
   return (
     "Note: Running in local preview mode without a configured GEMINI_API_KEY in .env. " +
     "Abhishek Pandey is a B.Tech CSE student at IIIT Vadodara ('28) and Quant Dev & AI Intern at QuantCore. " +

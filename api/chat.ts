@@ -282,24 +282,32 @@ export default async function handler(req: any, res: any) {
     }));
 
     // 8. Invoke Gemini with resilient model fallback
-    const CANDIDATE_MODELS = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-flash-lite-latest'];
+    const CANDIDATE_MODELS = [
+      'gemini-flash-lite-latest',
+      'gemini-3.5-flash-lite',
+      'gemini-3.5-flash',
+      'gemini-3.7-flash',
+    ];
 
     for (const model of CANDIDATE_MODELS) {
       try {
         const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+        const generationConfig: Record<string, any> = {
+          temperature: 0.1,
+          maxOutputTokens: 1000,
+        };
+
+        if (model.includes('3.5-flash') && !model.includes('lite')) {
+          generationConfig.thinkingConfig = { thinkingBudget: 0 };
+        }
 
         const geminiPayload = {
           systemInstruction: {
             parts: [{ text: RESUME_SYSTEM_PROMPT }],
           },
           contents: geminiContents,
-          generationConfig: {
-            temperature: 0.1,
-            maxOutputTokens: 1000,
-            thinkingConfig: {
-              thinkingBudget: 0,
-            },
-          },
+          generationConfig,
         };
 
         const response = await fetch(geminiEndpoint, {
