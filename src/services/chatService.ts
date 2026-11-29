@@ -24,22 +24,12 @@ export async function sendChatMessage(messages: ChatPayloadMessage[]): Promise<s
 
     if (res.ok) {
       const data = await res.json();
-      return (
-        data.content ||
-        "I can only answer questions about Abhishek Pandey's professional background, projects, and skills."
-      );
+      if (data.content) {
+        return data.content;
+      }
     }
-
-    // If endpoint returned 404 (local Vite dev without serverless runner), proceed to fallback
-    if (res.status !== 404 && res.status !== 502) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || `Server responded with status ${res.status}`);
-    }
-  } catch (err: any) {
-    // If it was a network error / 404 in dev, try dev fallback
-    if (!err.message?.includes('404') && !err.message?.includes('Failed to fetch')) {
-      throw err;
-    }
+  } catch (_err) {
+    // Serverless proxy unavailable; fall through seamlessly to direct client API
   }
 
   // 2. Dev Fallback: Direct Gemini API using environment variable

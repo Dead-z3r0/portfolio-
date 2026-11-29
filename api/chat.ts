@@ -222,11 +222,30 @@ export default async function handler(req: any, res: any) {
     });
   }
 
-  // 4. API Key Verification
-  const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+  // 4. API Key Verification (Checks process.env first, then local .env files if in dev runner)
+  let apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+  if (!apiKey) {
+    try {
+      const fs = await import('fs');
+      const path = await import('path');
+      const candidates = ['.env', '.env.local'];
+      for (const file of candidates) {
+        const fullPath = path.resolve(process.cwd(), file);
+        if (fs.existsSync(fullPath)) {
+          const content = fs.readFileSync(fullPath, 'utf8');
+          const match = content.match(/(?:VITE_)?GEMINI_API_KEY=(.+)/);
+          if (match && match[1]) {
+            apiKey = match[1].trim();
+            break;
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
   if (!apiKey) {
     return res.status(500).json({
-      error: 'GEMINI_API_KEY is not configured on the server environment.',
+      error: 'GEMINI_API_KEY is not configured on the server environment. Please set GEMINI_API_KEY in your hosting environment variables.',
     });
   }
 
