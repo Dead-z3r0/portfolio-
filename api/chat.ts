@@ -268,7 +268,10 @@ export default async function handler(req: any, res: any) {
           contents: geminiContents,
           generationConfig: {
             temperature: 0.1,
-            maxOutputTokens: 250,
+            maxOutputTokens: 1000,
+            thinkingConfig: {
+              thinkingBudget: 0,
+            },
           },
         };
 

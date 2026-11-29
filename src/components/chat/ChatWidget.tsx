@@ -253,7 +253,7 @@ export const ChatWidget: React.FC = () => {
                           : 'bg-[#151821] text-gray-200 border border-white/10 rounded-tl-none'
                       }`}
                     >
-                      <p className="whitespace-pre-line">{msg.content}</p>
+                      <p className="whitespace-pre-wrap">{msg.content}</p>
                     </div>
                   </motion.div>
                 );

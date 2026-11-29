@@ -61,7 +61,10 @@ export async function sendChatMessage(messages: ChatPayloadMessage[]): Promise<s
           })),
           generationConfig: {
             temperature: 0.1,
-            maxOutputTokens: 250,
+            maxOutputTokens: 1000,
+            thinkingConfig: {
+              thinkingBudget: 0,
+            },
           },
         };
 
