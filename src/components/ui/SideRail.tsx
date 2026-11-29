@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useViewCount } from './ViewCounter';
 
 const SECTIONS = [
   { id: 'experience', label: '01' },
@@ -14,6 +15,7 @@ const SECTIONS = [
 export const SideRail: React.FC = () => {
   const [activeId, setActiveId] = useState('01');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const { views } = useViewCount();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,6 +60,20 @@ export const SideRail: React.FC = () => {
 
       <div className="text-[9px] text-slate-400 dark:text-gray-500 tracking-widest uppercase rotate-90 origin-center mt-3 font-semibold">
         SYSTEM
+      </div>
+
+      {/* Visitor counter tracker */}
+      <div
+        className="flex flex-col items-center gap-0.5 mt-7 pt-2 border-t border-white/10 select-none group cursor-default"
+        title="Verified Portfolio Visitors"
+      >
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-lime shadow-[0_0_6px_#ccff00] animate-pulse" />
+        <span className="text-[10px] font-bold text-gray-200 group-hover:text-accent-lime transition-colors mt-0.5">
+          {views.toLocaleString()}
+        </span>
+        <span className="text-[7.5px] text-gray-500 uppercase tracking-widest">
+          VISITS
+        </span>
       </div>
     </aside>
   );

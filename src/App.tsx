@@ -9,6 +9,7 @@ import { CustomCursor } from './components/ui/CustomCursor';
 import { CommandPalette } from './components/ui/CommandPalette';
 import { Modal } from './components/ui/Modal';
 import { ChatWidget } from './components/chat/ChatWidget';
+import { ViewCounterBadge } from './components/ui/ViewCounter';
 import { NoiseOverlay } from './components/ui/NoiseOverlay';
 import { CrtOverlay } from './components/ui/CrtOverlay';
 
@@ -77,6 +78,7 @@ export const App: React.FC = () => {
       <CommandPalette />
       <Modal />
       <ChatWidget />
+      <ViewCounterBadge />
 
       {/* Main Page Sections */}
       <main className="relative z-10">
