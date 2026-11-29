@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 const SECTIONS = [
   { id: 'experience', label: '01' },
+  { id: 'ai-chat', label: 'AI' },
   { id: 'about', label: '02' },
   { id: 'what-i-do', label: '03' },
   { id: 'projects', label: '04' },

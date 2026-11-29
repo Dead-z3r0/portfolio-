@@ -18,6 +18,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Experience', href: '#experience' },
+  { label: 'Resume AI', href: '#ai-chat' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#projects' },
   { label: 'CP Arena', href: '#arena' },

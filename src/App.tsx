@@ -19,6 +19,7 @@ import { AboutSection } from './sections/AboutSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { ArenaSection } from './sections/ArenaSection';
 import { ExperienceSection } from './sections/ExperienceSection';
+import { ResumeChatSection } from './sections/ResumeChatSection';
 import { SkillsSection } from './sections/SkillsSection';
 import { PrinciplesSection } from './sections/PrinciplesSection';
 import { ContactSection } from './sections/ContactSection';
@@ -82,6 +83,7 @@ export const App: React.FC = () => {
         <HeroSection />
         <TechMarquee />
         <ExperienceSection />
+        <ResumeChatSection />
         <AboutSection />
         <WhatIDoList />
         <ProjectsSection />
