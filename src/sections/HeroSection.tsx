@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, FileText, ArrowRight, Activity, Terminal, Sparkles } from 'lucide-react';
+import { ArrowDown, FileText, ArrowRight, Activity, Terminal, Sparkles, Linkedin, Github, Trophy, Code2, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -72,6 +72,49 @@ export const HeroSection: React.FC = () => {
   const headlineLines = [
     'I build fast systems',
     'and think in algorithms.',
+  ];
+
+  const socialBubbles = [
+    {
+      label: 'LinkedIn',
+      href: PORTFOLIO_DATA.socials.linkedin,
+      icon: Linkedin,
+      accentClass: 'text-blue-400 group-hover:text-blue-300',
+      ringClass: 'hover:border-blue-400/60 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]',
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      href: PORTFOLIO_DATA.socials.github,
+      icon: Github,
+      accentClass: 'text-gray-200 group-hover:text-white',
+      ringClass: 'hover:border-white/45 hover:shadow-[0_0_20px_rgba(255,255,255,0.18)]',
+      external: true,
+    },
+    {
+      label: 'Codeforces',
+      href: PORTFOLIO_DATA.socials.codeforces,
+      icon: Trophy,
+      accentClass: 'text-sky-400 group-hover:text-sky-300',
+      ringClass: 'hover:border-sky-400/60 hover:shadow-[0_0_20px_rgba(56,189,248,0.28)]',
+      external: true,
+    },
+    {
+      label: 'LeetCode',
+      href: PORTFOLIO_DATA.socials.leetcode,
+      icon: Code2,
+      accentClass: 'text-amber-400 group-hover:text-amber-300',
+      ringClass: 'hover:border-amber-400/60 hover:shadow-[0_0_20px_rgba(251,191,36,0.28)]',
+      external: true,
+    },
+    {
+      label: 'Email',
+      href: `mailto:${PORTFOLIO_DATA.personal.email}`,
+      icon: Mail,
+      accentClass: 'text-emerald-400 dark:text-accent-lime',
+      ringClass: 'hover:border-accent-lime/60 hover:shadow-[0_0_20px_rgba(204,255,0,0.25)]',
+      external: false,
+    },
   ];
 
   return (
@@ -248,6 +291,39 @@ export const HeroSection: React.FC = () => {
                   Chat with Résumé
                 </Button>
               </MagneticButton>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Quick Social Bubbles (Direct Links on Homescreen) */}
+        <AnimatePresence>
+          {crowFormed && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.56, ease: MOTION_EASINGS.easeOutExpo }}
+              className="mt-6 flex flex-wrap items-center gap-3"
+            >
+              {socialBubbles.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    onClick={() => playSound('click')}
+                    aria-label={item.label}
+                    title={item.label}
+                    className={`group relative flex items-center justify-center w-10 h-10 rounded-full bg-slate-900/25 dark:bg-[#0E1016]/35 border border-slate-700/40 dark:border-white/15 backdrop-blur-[3px] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95 cursor-pointer ${item.ringClass}`}
+                  >
+                    <Icon size={17} className={`transition-colors duration-200 ${item.accentClass}`} />
+                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#0E1016]/95 border border-white/15 font-mono text-[10px] text-white whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-lg">
+                      {item.label}
+                    </span>
+                  </a>
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>
